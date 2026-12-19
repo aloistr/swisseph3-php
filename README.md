@@ -72,6 +72,17 @@ The extension is built from source with the PHP development tools
 a C compiler. The Swiss Ephemeris C sources are included (`csrc/`) and
 compiled into the extension; no other library is needed.
 
+The source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
+release archive from
+<https://github.com/aloistr/swisseph3-php/releases>, or
+
+```
+git clone https://github.com/aloistr/swisseph3-php.git
+cd swisseph3-php
+```
+
+Then, in the source directory:
+
 ```
 phpize
 ./configure
@@ -261,8 +272,16 @@ a license from Astrodienst AG. See the file `LICENSE`.
 
 ## Copyright
 
-PHP extension php-sweph: Copyright (c) 2007-2021 Joel Chen; maintained by
-Kevin DeCapite, with contributions by Alois Treindl and others.
+PHP extension php-sweph: Copyright (c) 2007-2025 Joel Chen and Kevin
+DeCapite, with contributions by Alois Treindl and others.
 Modified by Astrodienst AG for Swiss Ephemeris 3, 2026.
 
 Swiss Ephemeris: Copyright (C) 2026 Astrodienst AG, Switzerland.
+
+## Credits
+
+swisseph3 is built on [php-sweph](https://github.com/kevindecapite/php-sweph),
+release [4.0.12](https://github.com/kevindecapite/php-sweph/releases/tag/4.0.12)
+(the port was made from commit 6579b1f, which differs from 4.0.12 only in
+the README and the documentation). We thank Joel Chen, who wrote
+php-sweph, and Kevin DeCapite, who maintains it.
