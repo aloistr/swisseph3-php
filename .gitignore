@@ -1,0 +1,46 @@
+# Editor files
+.idea
+*.swp
+*~
+.gdb_history
+# Output of phpize, configure and make (build: phpize && ./configure && make)
+.libs/
+build/
+modules/
+include/
+autom4te.cache/
+*.la
+*.lo
+*.dep
+csrc/*.lo
+csrc/*.dep
+csrc/.libs/
+Makefile
+Makefile.fragments
+Makefile.global
+Makefile.objects
+acinclude.m4
+aclocal.m4
+config.guess
+config.h
+config.h.in
+config.h.in~
+config.log
+config.nice
+config.status
+config.sub
+configure
+configure.ac
+install-sh
+libtool
+ltmain.sh
+missing
+mkinstalldirs
+run-tests.php
+# Output of make test (run-tests.php)
+tests/*.diff
+tests/*.exp
+tests/*.log
+tests/*.out
+tests/*.php
+tests/*.sh
