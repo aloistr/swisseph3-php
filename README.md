@@ -89,14 +89,20 @@ image): PIE found version 3.2.0 on Packagist, built and installed the
 extension, and reported "Extension astrodienst/swisseph3:v3.2.0 is
 enabled and loaded"; `php -m` lists `swisseph3`. PIE noted that the build
 tool `libtoolize` (package `libtool`) was missing; the build succeeded
-without it.
+without it. On Windows (GitHub Actions, windows-2022, PIE 1.6.4,
+`.github/workflows/pie-windows.yml`): PHP 8.3 NTS, 8.4 ZTS and 8.5 NTS
+(x64) each reported "Extension astrodienst/swisseph3:v3.2.1 is enabled
+and loaded", and the example above gave the Sun and Ascendant shown.
 
 On Windows by hand: each release on
 <https://github.com/aloistr/swisseph3-php/releases> has one ZIP file per
-PHP version (8.1 to 8.5), thread safety (nts, ts) and architecture (x64,
-x86) with `php_swisseph3.dll`. `php -v` shows which one fits ("NTS" or
-"ZTS", and x64 or x86). Copy `php_swisseph3.dll` into the `ext` folder of
-PHP and add `extension=swisseph3` to php.ini.
+PHP version (8.1 to 8.5), thread safety (nts, ts) and architecture (x86,
+x86_64), e.g. `php_swisseph3-v3.2.1-8.3-nts-vs16-x86_64.zip`. `php -v`
+shows which one fits ("NTS" or "ZTS", and x64 or x86). The ZIP holds the
+DLL under the same name (e.g. `php_swisseph3-v3.2.1-8.3-nts-vs16-x86_64.dll`),
+its debug symbols (`.pdb`) and `LICENSE`. Copy the DLL into the `ext`
+folder of PHP as `php_swisseph3.dll` and add `extension=swisseph3` to
+php.ini.
 
 On Linux by hand: the source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
 release archive from

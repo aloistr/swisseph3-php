@@ -369,7 +369,11 @@ function read_phpt(string $file): array
 // and comment of their #define in swephexp.h, in the order of the header
 function read_constants(string $header, string $reg): array
 {
-  preg_match_all('/SWISSEPH3_REGISTER_CONSTANT\(([A-Z0-9_]+)\);/', $reg, $m);
+  // SWISSEPH3_REGISTER_CONSTANT(NAME) (3.2.0) or, since 3.2.1, with the
+  // typed function: SWISSEPH3_REGISTER_CONSTANT(zend_register_long_constant, NAME)
+  preg_match_all('/SWISSEPH3_REGISTER_CONSTANT\((?:zend_register_[a-z]+_constant, )?([A-Z0-9_]+)\);/', $reg, $m);
+  if (count($m[1]) == 0)
+    fail("no constants found in swisseph3_constants.h");
   $names = array_fill_keys($m[1], true);
   $out = [];
   foreach (file($header, FILE_IGNORE_NEW_LINES) as $line) {
@@ -503,7 +507,7 @@ function overview(string $version, string $se_version): string
     . '<h3 id="installation">Installation</h3>' . "\n"
     . '<p>PHP 8.1 to 8.5, tested on Linux and Windows (not tested on macOS). With <a href="https://github.com/php/pie">PIE</a>, the PHP extension installer, which builds the extension on Linux and downloads the ready-built DLL on Windows:</p>' . "\n"
     . pre('pie install astrodienst/swisseph3') . "\n"
-    . '<p>On Windows by hand: each <a href="https://github.com/aloistr/swisseph3-php/releases">release</a> has one ZIP file per PHP version, thread safety (nts, ts) and architecture (x64, x86) with <code>php_swisseph3.dll</code>; <code>php -v</code> shows which one fits. Copy <code>php_swisseph3.dll</code> into the <code>ext</code> folder of PHP and add <code>extension=swisseph3</code> to php.ini.</p>' . "\n"
+    . '<p>On Windows by hand: each <a href="https://github.com/aloistr/swisseph3-php/releases">release</a> has one ZIP file per PHP version, thread safety (nts, ts) and architecture (x86, x86_64), e.g. <code>php_swisseph3-v3.2.1-8.3-nts-vs16-x86_64.zip</code>; <code>php -v</code> shows which one fits. The ZIP holds the DLL under the same name, its debug symbols (<code>.pdb</code>) and <code>LICENSE</code>. Copy the DLL into the <code>ext</code> folder of PHP as <code>php_swisseph3.dll</code> and add <code>extension=swisseph3</code> to php.ini.</p>' . "\n"
     . '<p>On Linux by hand, from the source, with the PHP development tools (<code>phpize</code>, <code>php-config</code>) and a C compiler:</p>' . "\n"
     . pre("git clone https://github.com/aloistr/swisseph3-php.git\ncd swisseph3-php\nphpize\n./configure\nmake\nmake test\nsudo make install") . "\n"
     . '<p>Then load the extension in php.ini: <code>extension=swisseph3.so</code>.</p>' . "\n"
