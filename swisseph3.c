@@ -22,7 +22,7 @@
 
 #include "swephexp.h"
 
-#define SWISSEPH3_EXTENSION_VERSION "3.2.0"
+#define SWISSEPH3_EXTENSION_VERSION "3.2.1"
 
 /* PHP 8.1 or later: tested with 8.1 .. 8.5; PHP 8.0 lacks
  * ZEND_ACC_NOT_SERIALIZABLE (@not-serializable of Swisseph3\Context) */
@@ -478,7 +478,7 @@ calculate position of planet ipl with time in Ephemeris Time (TDT)
 SWISSEPH3_CTX_FUNCTION(calc)
 {
 	int rc;
-	long ipl, iflag;
+	zend_long ipl, iflag;
 	double tjd_et, xx[6] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -528,7 +528,7 @@ calculate position of planet ipl with time in Universal Time UT
 SWISSEPH3_CTX_FUNCTION(calc_ut)
 {
 	int rc;
-	long ipl, iflag;
+	zend_long ipl, iflag;
 	double tjd_ut, xx[6] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -579,7 +579,7 @@ calculate position of planet ipl relative to a center object iplctr
 SWISSEPH3_CTX_FUNCTION(calc_pctr)
 {
 	int rc;
-	long ipl, iflag, iplctr;
+	zend_long ipl, iflag, iplctr;
 	double tjd_et, xx[6] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -633,7 +633,7 @@ computes moment of Sun's crossing over some longitude
 SWISSEPH3_CTX_FUNCTION(solcross)
 {
 	int rc = 0;
-	long iflag;
+	zend_long iflag;
 	double jd_et, jx, x2cross;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -687,7 +687,7 @@ computes moment of Sun's crossing over some longitude
 SWISSEPH3_CTX_FUNCTION(solcross_ut)
 {
 	int rc = 0;
-	long iflag;
+	zend_long iflag;
 	double jd_ut, jx, x2cross;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -741,7 +741,7 @@ computes moment of Moon's crossing over some longitude
 SWISSEPH3_CTX_FUNCTION(mooncross)
 {
 	int rc = 0;
-	long iflag;
+	zend_long iflag;
 	double jd_et, jx, x2cross;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -795,7 +795,7 @@ computes moment of Moon's crossing over some longitude
 SWISSEPH3_CTX_FUNCTION(mooncross_ut)
 {
 	int rc = 0;
-	long iflag;
+	zend_long iflag;
 	double jd_ut, jx, x2cross;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -846,7 +846,7 @@ computes Moon's crossing its true node, i.e. through zero latitude
 SWISSEPH3_CTX_FUNCTION(mooncross_node)
 {
 	int rc = 0;
-	long iflag;
+	zend_long iflag;
 	double jd_et, jx, xlon, xlat;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -899,7 +899,7 @@ computes Moon's crossing its true node, i.e. through zero latitude
 SWISSEPH3_CTX_FUNCTION(mooncross_node_ut)
 {
 	int rc = 0;
-	long iflag;
+	zend_long iflag;
 	double jd_ut, jx, xlon, xlat;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -958,9 +958,9 @@ computes a planet's heliocentric  crossing over some longitude
 SWISSEPH3_CTX_FUNCTION(helio_cross)
 {
 	int rc = 0;
-	long ipl;
-	long iflag;
-	long dir;
+	zend_long ipl;
+	zend_long iflag;
+	zend_long dir;
 	double jd_et, jx, x2cross;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -1014,9 +1014,9 @@ computes a planet's heliocentric  crossing over some longitude
 SWISSEPH3_CTX_FUNCTION(helio_cross_ut)
 {
 	int rc = 0;
-	long ipl;
-	long iflag;
-	long dir;
+	zend_long ipl;
+	zend_long iflag;
+	zend_long dir;
 	double jd_ut, jx, x2cross;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -1066,7 +1066,7 @@ calculate position of a star with time in Ephemeris Time (TDT)
 SWISSEPH3_CTX_FUNCTION(fixstar)
 {
 	int rc;
-	long iflag;
+	zend_long iflag;
 	double tjd_et, xx[6] = {0};
 	char *star_ptr = NULL;
 	size_t star_len;
@@ -1124,7 +1124,7 @@ calculate position of a star with time in Ephemeris Time (TDT)
 SWISSEPH3_CTX_FUNCTION(fixstar2)
 {
 	int rc;
-	long iflag;
+	zend_long iflag;
 	double tjd_et, xx[6] = {0};
 	char *star_ptr = NULL;
 	size_t star_len;
@@ -1179,7 +1179,7 @@ calculate position of a star with time in Universal Time (UT)
 SWISSEPH3_CTX_FUNCTION(fixstar_ut)
 {
 	int rc;
-	long iflag;
+	zend_long iflag;
 	double tjd_ut, xx[6] = {0};
 	char *star_ptr = NULL;
 	size_t star_len;
@@ -1236,7 +1236,7 @@ calculate position of a star with time in Universal Time (UT)
 SWISSEPH3_CTX_FUNCTION(fixstar2_ut)
 {
 	int rc;
-	long iflag;
+	zend_long iflag;
 	double tjd_ut, xx[6] = {0};
 	char *star_ptr = NULL;
 	size_t star_len;
@@ -1480,7 +1480,7 @@ In case of error, an error message is returned instead of a planet name.
  }}} */
 SWISSEPH3_CTX_FUNCTION(get_planet_name)
 {
-	long ipl;
+	zend_long ipl;
 	char name[AS_MAXCH];
 	
 	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
@@ -1552,7 +1552,7 @@ void swe_set_sid_mode(int32 sid_mode, double t0, double ayan_t0)
 }}} */
 SWISSEPH3_CTX_FUNCTION(set_sid_mode)
 {
-	long sid_mode;
+	zend_long sid_mode;
 	double t0, ayan_t0;
 		
 	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
@@ -1626,7 +1626,7 @@ int32 swe_get_ayanamsa_ex(double tjd_et, int32 iflag, double *daya, char *serr);
 SWISSEPH3_CTX_FUNCTION(get_ayanamsa_ex)
 {
 	double tjd_et, daya;
-	long iflag;
+	zend_long iflag;
 	int rc;
 	char serr[AS_MAXCH];
 	*serr = '\0';
@@ -1711,7 +1711,7 @@ int32 swe_get_ayanamsa_ex_ut(double tjd_ut, int32 iflag, double *daya, char *ser
 SWISSEPH3_CTX_FUNCTION(get_ayanamsa_ex_ut)
 {
 	double tjd_ut, daya;
-	long iflag;
+	zend_long iflag;
 	int rc;
 	char serr[AS_MAXCH];
 	*serr = '\0';
@@ -1755,7 +1755,7 @@ const char *swe_get_ayanamsa_name(int32 isidmode);
  }}} */
 PHP_FUNCTION(swe_get_ayanamsa_name)
 {
-	long isidmode;
+	zend_long isidmode;
 	
 	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
 
@@ -1861,7 +1861,7 @@ It delivers information about the last used file, depending on parameter ifno:
 }}} */
 SWISSEPH3_CTX_FUNCTION(get_current_file_data)
 {
-	long ifno;
+	zend_long ifno;
 	int denum;
 	double tfstart, tfend;
 	char *a = NULL;
@@ -1921,7 +1921,7 @@ PHP_FUNCTION(swe_date_conversion)
 {
 	size_t arg_len;
 	int rc;
-	long year, month, day;
+	zend_long year, month, day;
 	double hour, tjd;
 	char *gregflag = NULL;
 
@@ -1972,7 +1972,7 @@ Converts a calendar date to julian day number tjd, no validity check for date.
  }}} */
 PHP_FUNCTION(swe_julday)
 {
-	long year, month, day, gregflag = 1;
+	zend_long year, month, day, gregflag = 1;
 	double hour;
 
 	if (ZEND_NUM_ARGS() < 4 || ZEND_NUM_ARGS() > 5) WRONG_PARAM_COUNT;
@@ -2017,7 +2017,7 @@ Converts julian day number to calendar date
 PHP_FUNCTION(swe_revjul)
 {
 	int year, month, day, ihour, imin, isec;
-	long gregflag = 1;
+	zend_long gregflag = 1;
 	double hour, jd, dmin, dsec;
 	
 	if (ZEND_NUM_ARGS() < 1 || ZEND_NUM_ARGS() > 2) WRONG_PARAM_COUNT;
@@ -2079,7 +2079,7 @@ Converts julian day number / time in Ephemeris time to date and time in UTC
 SWISSEPH3_CTX_FUNCTION(jdet_to_utc)
 {
 	double tjd_et;
-	long gregflag;
+	zend_long gregflag;
 	int32 iyear, imonth, iday;
 	int32 ihour, imin;
 	double dsec;
@@ -2132,7 +2132,7 @@ Converts julian day number / time in UT to date and time in UTC
 SWISSEPH3_CTX_FUNCTION(jdut1_to_utc)
 {
 	double tjd_ut;
-	long gregflag;
+	zend_long gregflag;
 	int32 iyear, imonth, iday;
 	int32 ihour, imin;
 	double dsec;
@@ -2194,9 +2194,9 @@ Converts a calendar date to julian day number tjd, no validity check for date.
  }}} */
 SWISSEPH3_CTX_FUNCTION(utc_to_jd)
 {
-	long gregflag;
-	long iyear, imonth, iday;
-	long ihour, imin;
+	zend_long gregflag;
+	zend_long iyear, imonth, iday;
+	zend_long ihour, imin;
 	double dsec, dret[2] = {0};
 	char serr[AS_MAXCH];
 	int32 rc;
@@ -2256,8 +2256,8 @@ Converts a calendar date in a zone with time offset d_timezone into a calendar d
  }}} */
 PHP_FUNCTION(swe_utc_time_zone)
 {
-	long iyear, imonth, iday;
-	long ihour, imin;
+	zend_long iyear, imonth, iday;
+	zend_long ihour, imin;
 	double dsec, d_timezone;
 	int32 iyear_out, imonth_out, iday_out, ihour_out, imin_out;
 	double dsec_out;
@@ -2391,7 +2391,7 @@ SWISSEPH3_CTX_FUNCTION(houses_ex)
 	double tjd_ut, geolat, geolon;
 	double cusps[37] = {0}, ascmc[10] = {0}; 
 	int i, houses;
-	long iflag;
+	zend_long iflag;
 	zval cusps_arr, ascmc_arr;
 	
 	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
@@ -2464,7 +2464,7 @@ SWISSEPH3_CTX_FUNCTION(houses_ex2)
 	double tjd_ut, geolat, geolon;
 	double cusps[37] = {0}, ascmc[10] = {0}, cusp_speed[37] = {0}, ascmc_speed[10] = {0};
 	int i, houses;
-	long iflag;
+	zend_long iflag;
 	zval cusps_arr, ascmc_arr, cusp_speed_arr, ascmc_speed_arr;
 	char serr[AS_MAXCH];
 	*serr = '\0';
@@ -2808,7 +2808,7 @@ finds the gauquelin sector position of a planet or fixed star at given date/time
 SWISSEPH3_CTX_FUNCTION(gauquelin_sector)
 {
 	size_t s_len;
-	long ipl, iflag, imeth;
+	zend_long ipl, iflag, imeth;
 	int rc;
 	char *starname = NULL;
 	double t_ut, geopos[3], atpress, attemp, dgsect;
@@ -2913,7 +2913,7 @@ Errors:
 SWISSEPH3_CTX_FUNCTION(sol_eclipse_where)
 {
 	size_t arg_len;
-	long ifl;
+	zend_long ifl;
 	int rc;
 	double tjd_ut, geopos[10] = {0}, attr[20] = {0};	/* the library writes attr[0..10] */
 	char serr[AS_MAXCH]; 
@@ -2988,7 +2988,7 @@ time.
  }}} */
 SWISSEPH3_CTX_FUNCTION(lun_occult_where)
 {
-	long ipl, ifl;
+	zend_long ipl, ifl;
 	size_t arg_len, s_len;
 	double tjd_ut, geopos[10] = {0}, attr[20] = {0};
 	char serr[AS_MAXCH], *starname = NULL; 
@@ -3073,7 +3073,7 @@ Computes attributes of a solar eclipse for given tjd, geo. longitude, geo. latit
 SWISSEPH3_CTX_FUNCTION(sol_eclipse_how)
 {
 	size_t arg_len;
-	long ifl; 
+	zend_long ifl; 
 	int rc;
 	double tjd_ut, geopos[3], attr[20] = {0};	/* the library writes attr[0..10] */
 	char serr[AS_MAXCH]; 
@@ -3164,7 +3164,7 @@ When and how is the next solar eclipse at a given geographical position?
 SWISSEPH3_CTX_FUNCTION(sol_eclipse_when_loc)
 {
 	size_t  arg_len;
-	long ifl, backward;
+	zend_long ifl, backward;
 	int rc;
 	double tjd_start,  geopos[3], tret[10] = {0}, attr[20] = {0};
 	char serr[AS_MAXCH]; 
@@ -3263,7 +3263,7 @@ SE_ECL_TOTAL, SE_ECL_PARTIAL, SE_ECL_PENUMBRAL
  }}} */
 SWISSEPH3_CTX_FUNCTION(lun_occult_when_loc)
 {
-	long backward, ipl, ifl;
+	zend_long backward, ipl, ifl;
 	int rc;
 	size_t arg_len, s_len;
 	double tjd_start, geopos[3], tret[10] = {0}, attr[11] = {0};
@@ -3344,7 +3344,7 @@ When is the next solar eclipse anywhere on earth?
 SWISSEPH3_CTX_FUNCTION(sol_eclipse_when_glob)
 {
 	size_t  arg_len;
-	long ifl, ifltype, backward;
+	zend_long ifl, ifltype, backward;
 	double tjd_start, tret[10] = {0};
 	char serr[AS_MAXCH]; 
 	int rc, i;
@@ -3422,7 +3422,7 @@ SE_ECL_TOTAL, SE_ECL_PARTIAL, SE_ECL_PENUMBRAL
  }}} */
 SWISSEPH3_CTX_FUNCTION(lun_occult_when_glob)
 {
-	long backward, ipl, ifl, ifltype;
+	zend_long backward, ipl, ifl, ifltype;
 	size_t arg_len, s_len = 0;
 	double tjd_start, tret[10] = {0};
 	char serr[AS_MAXCH], *starname = NULL; 
@@ -3505,7 +3505,7 @@ SE_ECL_TOTAL, SE_ECL_PARTIAL, SE_ECL_PENUMBRAL
 SWISSEPH3_CTX_FUNCTION(lun_eclipse_how)
 {
 	size_t arg_len;
-	long  ifl;
+	zend_long  ifl;
 	double tjd_ut, geopos[3], attr[20] = {0};
 	char serr[AS_MAXCH];
 	int i, rc;
@@ -3574,7 +3574,7 @@ SE_ECL_TOTAL, SE_ECL_PARTIAL, SE_ECL_PENUMBRAL
 SWISSEPH3_CTX_FUNCTION(lun_eclipse_when)
 {
 	size_t arg_len;
-	long backward, ifl, ifltype;
+	zend_long backward, ifl, ifltype;
 	double tjd_start, tret[10] = {0};
 	char serr[AS_MAXCH]; 
 	int i, rc;
@@ -3655,7 +3655,7 @@ SE_ECL_TOTAL, SE_ECL_PARTIAL, SE_ECL_PENUMBRAL
 SWISSEPH3_CTX_FUNCTION(lun_eclipse_when_loc)
 {
 	size_t arg_len;
-	long backward, ifl;
+	zend_long backward, ifl;
 	double tjd_start, geopos[3], tret[10] = {0}, attr[20] = {0};
 	char serr[AS_MAXCH];
 	int i, rc;
@@ -3725,7 +3725,7 @@ function calculates planetary phenomena
 SWISSEPH3_CTX_FUNCTION(pheno)
 {
 	size_t arg_len;
-	long  ipl, iflag;
+	zend_long  ipl, iflag;
 	double tjd_et, attr[20] = {0};
 	char serr[AS_MAXCH]; 
 	int i, rc;
@@ -3789,7 +3789,7 @@ SWISSEPH3_CTX_FUNCTION(pheno_ut)
 {
 	size_t arg_len;
 	int rc;
-	long ipl, iflag;
+	zend_long ipl, iflag;
 	double tjd_ut, attr[20] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -3847,7 +3847,7 @@ PHP_FUNCTION(swe_refrac)
 {
 	size_t arg_len; 
 	double outalt;
-	long calc_flag;
+	zend_long calc_flag;
 	double inalt, atpress, attemp;
 
 	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
@@ -3912,7 +3912,7 @@ PHP_FUNCTION(swe_refrac_extended)
 {
 	size_t arg_len;
 	int i;
-	long calc_flag;
+	zend_long calc_flag;
 	double inalt, geoalt, atpress, lapse_rate, attemp;
 	double alt;	/* the return value is the converted altitude, a double */
 	double dret[20] = {0};	/* 4 used; the manual says "declare 20 !" */
@@ -4004,7 +4004,7 @@ SWISSEPH3_CTX_FUNCTION(heliacal_ut)
 	char serr[AS_MAXCH], *objectname = NULL; 
 	int i;
 	size_t olen;
-	long event_type, helflag;
+	zend_long event_type, helflag;
 	*serr = '\0';
 	if(ZEND_NUM_ARGS() != 17) WRONG_PARAM_COUNT;
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddddddddddsll",
@@ -4055,7 +4055,7 @@ SWISSEPH3_CTX_FUNCTION(heliacal_pheno_ut)
 	char serr[AS_MAXCH], *objectname = NULL; 
 	int i;
 	size_t olen;
-	long event_type, helflag;
+	zend_long event_type, helflag;
 	*serr = '\0';
 	if(ZEND_NUM_ARGS() != 17) WRONG_PARAM_COUNT;
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddddddddddsll",
@@ -4111,7 +4111,7 @@ SWISSEPH3_CTX_FUNCTION(vis_limit_mag)
 	char serr[AS_MAXCH], *objectname = NULL; 
 	int i;
 	size_t olen;
-	long helflag;
+	zend_long helflag;
 	*serr = '\0';
 	if(ZEND_NUM_ARGS() != 16) WRONG_PARAM_COUNT;
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddddddddddsl",
@@ -4165,7 +4165,7 @@ Computes azimuth and height, from either ecliptic or equatorial coordinates
 SWISSEPH3_CTX_FUNCTION(azalt)
 {
 	size_t arg_len;
-	long calc_flag;
+	zend_long calc_flag;
 	double tjd_ut, geopos[3], atpress, attemp, xin[2], xaz[3] = {0};
 	int i;
 
@@ -4219,7 +4219,7 @@ computes either ecliptical or equatorial coordinates from azimuth and true altit
 SWISSEPH3_CTX_FUNCTION(azalt_rev)
 {
 	size_t arg_len;
-	long calc_flag;
+	zend_long calc_flag;
 	double tjd_ut, geopos[3], xin[2], xout[3] = {0};
 	int i;
 
@@ -4279,7 +4279,7 @@ SWISSEPH3_CTX_FUNCTION(rise_trans)
 {
 	size_t arg_len, s_len;
 	int rc;
-	long ipl, epheflag, rsmi;
+	zend_long ipl, epheflag, rsmi;
 	double tjd_ut, geopos[3], tret[10] = {0}, atpress, attemp;
 	char serr[AS_MAXCH], *starname = NULL; 
 	char star[SWISSEPH3_STARBUF];
@@ -4361,7 +4361,7 @@ SWISSEPH3_CTX_FUNCTION(rise_trans_true_hor)
 {
 	size_t arg_len, s_len;
 	int rc;
-	long ipl, epheflag, rsmi;
+	zend_long ipl, epheflag, rsmi;
 	double tjd_ut, geopos[3], tret[10] = {0}, atpress, attemp, horhgt;
 	char serr[AS_MAXCH], *starname = NULL; 
 	char star[SWISSEPH3_STARBUF];
@@ -4439,7 +4439,7 @@ SWISSEPH3_CTX_FUNCTION(nod_aps)
 {
 	size_t arg_len;
 	int rc;
-    long ipl, iflag, method;
+    zend_long ipl, iflag, method;
 	double tjd_et, xnasc[6] = {0}, xndsc[6] = {0}, xperi[6] = {0}, xaphe[6] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -4518,7 +4518,7 @@ SWISSEPH3_CTX_FUNCTION(nod_aps_ut)
 {
 	size_t arg_len;
 	int rc;
-    long ipl, iflag, method;
+    zend_long ipl, iflag, method;
 	double tjd_ut, xnasc[6] = {0}, xndsc[6] = {0}, xperi[6] = {0}, xaphe[6] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -4589,7 +4589,7 @@ The function returns error if called for the Sun, the lunar nodes, or the apside
 SWISSEPH3_CTX_FUNCTION(get_orbital_elements)
 {
 	int rc;
-	long ipl, iflag;
+	zend_long ipl, iflag;
 	double tjd_et, dret[50] = {0};
 	char serr[AS_MAXCH]; 
 	int i;
@@ -4644,7 +4644,7 @@ geocentrically.
 SWISSEPH3_CTX_FUNCTION(orbit_max_min_true_distance)
 {
 	int rc;
-	long ipl, iflag;
+	zend_long ipl, iflag;
 	double tjd_et, dmax, dmin, dtrue;
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
@@ -4739,7 +4739,7 @@ then the function returns a warning.
 SWISSEPH3_CTX_FUNCTION(deltat_ex)
 {
 	double tjd_ut, dt;
-	long ephe_flag;
+	zend_long ephe_flag;
 	char serr[AS_MAXCH];
 	*serr = '\0';
 
@@ -5444,7 +5444,7 @@ It can also round to seconds, minutes, degrees.
  }}} */
 SWISSEPH3_CTX_FUNCTION(split_deg)
 {
-	long roundflag;
+	zend_long roundflag;
 	double ddeg, dsecfr;
 	int ideg, imin, isec, isgn;
 	
@@ -5476,7 +5476,7 @@ Normalize argument into interval [0..DEG360].
 
 =head3 return value
 
-    long    Normalized value.
+    zend_long    Normalized value.
 
 =head3 C declaration
 
@@ -5486,7 +5486,7 @@ Normalize argument into interval [0..DEG360].
  }}} */
 PHP_FUNCTION(swe_csnorm)
 {
-	long p;
+	zend_long p;
 	
 	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
 
@@ -5511,7 +5511,7 @@ Distance in centisecs p1 - p2 normalized to [0..360].
 
 =head3 return value
 
-    long    Normalized distance.
+    zend_long    Normalized distance.
 
 =head3 C declaration
 
@@ -5521,7 +5521,7 @@ Distance in centisecs p1 - p2 normalized to [0..360].
  }}} */
 PHP_FUNCTION(swe_difcsn)
 {
-	long p1, p2;
+	zend_long p1, p2;
 	
 	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
 
@@ -5591,7 +5591,7 @@ Distance in centisecs p1 - p2 normalized to [-180..180].
  }}} */
 PHP_FUNCTION(swe_difcs2n)
 {
-	long p1, p2;
+	zend_long p1, p2;
 	
 	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
 
@@ -5695,7 +5695,7 @@ Round second, but at 29.5959 always down.
  }}} */
 PHP_FUNCTION(swe_csroundsec)
 {
-	long x;
+	zend_long x;
 	
 	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
 
@@ -5723,7 +5723,7 @@ Double to long with rounding, no overflow check.
 
 =head3 C declaration
 
-  long swe_d2l(double x);
+  zend_long swe_d2l(double x);
 
 =cut
  }}} */
@@ -5799,7 +5799,7 @@ Centiseconds -> time string.
  }}} */
 PHP_FUNCTION(swe_cs2timestr)
 {
-	long t, sep, suppressZero;
+	zend_long t, sep, suppressZero;
 	char a[AS_MAXCH];
 	
 	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
@@ -5840,7 +5840,7 @@ Centiseconds -> longitude or latitude string.
  }}} */
 PHP_FUNCTION(swe_cs2lonlatstr)
 {
-	long t;
+	zend_long t;
 	size_t pchar_len, mchar_len;
 	char s[AS_MAXCH], *pchar = NULL, *mchar = NULL;
 	
@@ -5879,7 +5879,7 @@ Centiseconds -> degrees string.
  }}} */
 PHP_FUNCTION(swe_cs2degstr)
 {
-	long t;
+	zend_long t;
 	char a[AS_MAXCH];
 	
 	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;

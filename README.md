@@ -69,13 +69,16 @@ put into the ephemeris path:
 
 ## Installation
 
-PHP 8.1 to 8.5. The extension is built from source with the PHP
-development tools (`phpize`, `php-config`; on RHEL and Fedora the package
-`php-devel`) and a C compiler. The Swiss Ephemeris C sources are included
-(`csrc/`) and compiled into the extension; no other library is needed.
+PHP 8.1 to 8.5, tested on Linux and Windows (not tested on macOS). The
+Swiss Ephemeris C sources are included (`csrc/`) and compiled into the
+extension; no other library is needed. On Linux the extension is built
+from source with the PHP development tools (`phpize`, `php-config`; on
+RHEL and Fedora the package `php-devel`) and a C compiler; for Windows
+each release has ready-built DLLs.
 
 With [PIE](https://github.com/php/pie), the PHP extension installer,
-which builds and installs it:
+which builds and installs it (on Windows: downloads the DLL that fits the
+PHP version):
 
 ```
 pie install astrodienst/swisseph3
@@ -88,7 +91,14 @@ enabled and loaded"; `php -m` lists `swisseph3`. PIE noted that the build
 tool `libtoolize` (package `libtool`) was missing; the build succeeded
 without it.
 
-Or by hand. The source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
+On Windows by hand: each release on
+<https://github.com/aloistr/swisseph3-php/releases> has one ZIP file per
+PHP version (8.1 to 8.5), thread safety (nts, ts) and architecture (x64,
+x86) with `php_swisseph3.dll`. `php -v` shows which one fits ("NTS" or
+"ZTS", and x64 or x86). Copy `php_swisseph3.dll` into the `ext` folder of
+PHP and add `extension=swisseph3` to php.ini.
+
+On Linux by hand: the source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
 release archive from
 <https://github.com/aloistr/swisseph3-php/releases>, or
 
@@ -117,7 +127,11 @@ extension=swisseph3.so
 `php -m` lists `swisseph3`; `phpinfo()` shows the extension version and
 the Swiss Ephemeris version.
 
-Tested with PHP 8.1, 8.2, 8.3, 8.4 and 8.5 on Linux (x86-64).
+Tested with PHP 8.1, 8.2, 8.3, 8.4 and 8.5 on Linux (x86-64), and on
+Windows with each of these PHP versions, x64 and x86, normal (NTS) and
+thread-safe (ZTS) PHP: the Windows DLLs are built and tested by
+`.github/workflows/windows.yml` (PHP's php-windows-builder) for every
+release.
 
 ## Migration from php-sweph
 
@@ -186,6 +200,11 @@ Change of swisseph3 against php-sweph:
   php-sweph returned leftover memory there, e.g. `attr[11]` ..
   `attr[19]` of `swe_sol_eclipse_how()` or `tret[1]` .. `tret[9]` of
   `swe_rise_trans()`.
+
+- **Windows:** ready-built DLLs (since 3.2.1). The integer parameters are
+  read as PHP integers (`zend_long`, 64 bits). php-sweph read them into C
+  `long`, which has 32 bits on Windows: with these declarations the first
+  Windows test build of swisseph3 failed 36 of 108 tests.
 
 ## Settings and PHP processes
 
@@ -276,8 +295,10 @@ generated from the header (`tools/gen_constants.php`, `swisseph3_constants.h`).
 ## Versions
 
 The extension version is the version of the Swiss Ephemeris it contains:
-swisseph3 3.2.0 contains Swiss Ephemeris 3.02.00. The exact state of the
-included C sources is recorded in `csrc/SE_SOURCE`.
+swisseph3 3.2.1 contains Swiss Ephemeris 3.02.00. The exact state of the
+included C sources is recorded in `csrc/SE_SOURCE`. A fix of the
+extension alone takes the next patch number: 3.2.1 adds the Windows
+DLLs to 3.2.0.
 
 ## License
 

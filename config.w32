@@ -1,0 +1,19 @@
+// vim:ft=javascript
+// config.w32 for the PHP extension swisseph3 (Swiss Ephemeris 3) on Windows.
+// As config.m4: the SE3 library is not built separately; its C files in csrc/
+// (copied by tools/import_se.sh, listed in csrc/SOURCES) are compiled together
+// with swisseph3.c into the extension DLL php_swisseph3.dll. Without MAKE_DLL
+// and USE_DLL the SE3 functions are plain C functions (csrc/swephexp.h).
+// Build (phpize.bat of the PHP SDK): phpize && configure --enable-swisseph3 && nmake
+ARG_ENABLE("swisseph3", "Swiss Ephemeris 3 support", "no");
+if (PHP_SWISSEPH3 != "no") {
+	var swisseph3_sources = file_get_contents(configure_module_dirname + "\\csrc\\SOURCES");
+	if (!swisseph3_sources) {
+		ERROR("csrc\\SOURCES not found: run tools/import_se.sh SE3-tree");
+	}
+	// one line of file names, separated by spaces
+	swisseph3_sources = swisseph3_sources.replace(/\s+/g, " ").replace(/^ +| +$/g, "");
+	EXTENSION("swisseph3", "swisseph3.c", null, "/I" + configure_module_dirname + "\\csrc /DZEND_ENABLE_STATIC_TSRMLS_CACHE=1");
+	// object files of csrc/ in csrc\ of the build directory, as config.m4
+	ADD_SOURCES(configure_module_dirname + "\\csrc", swisseph3_sources, "swisseph3", MODE_PHPIZE ? "csrc" : null);
+}

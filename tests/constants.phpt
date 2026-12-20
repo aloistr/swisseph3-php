@@ -8,15 +8,23 @@ if (!extension_loaded('swisseph3')) {
 ?>
 --FILE--
 <?php
-// the names of the generated registration (tools/gen_constants.php)
+// the names and types of the generated registration (tools/gen_constants.php)
 $h = file_get_contents(__DIR__ . '/../swisseph3_constants.h');
-preg_match_all('/SWISSEPH3_REGISTER_CONSTANT\(([A-Z0-9_]+)\);/', $h, $m);
-$missing = array_filter($m[1], function ($n) { return !defined($n); });
-echo count($m[1]) > 300 ? "more than 300 names\n" : "too few names\n";
+preg_match_all('/SWISSEPH3_REGISTER_CONSTANT\(zend_register_(long|double|string)_constant, ([A-Z0-9_]+)\);/', $h, $m);
+$names = $m[2];
+$missing = array_filter($names, function ($n) { return !defined($n); });
+echo count($names) > 300 ? "more than 300 names\n" : "too few names\n";
 echo $missing ? 'missing: ' . implode(' ', $missing) . "\n" : "all defined\n";
 // the extension registers no other constants
 $all = array_keys(get_defined_constants(true)['swisseph3']);
-echo count($all) == count($m[1]) ? "no others\n" : "others: " . implode(' ', array_diff($all, $m[1])) . "\n";
+echo count($all) == count($names) ? "no others\n" : "others: " . implode(' ', array_diff($all, $names)) . "\n";
+// the PHP type of each constant is the type of its registration function
+$want = ['long' => 'integer', 'double' => 'double', 'string' => 'string'];
+$wrong = [];
+foreach ($names as $i => $n)
+  if (defined($n) && gettype(constant($n)) !== $want[$m[1][$i]])
+    $wrong[] = $n;
+echo $wrong ? 'wrong type: ' . implode(' ', $wrong) . "\n" : "types as registered\n";
 // integer, double, string and expression macros, with their C values
 var_dump(SE_SUN, SEFLG_SPEED, SEFLG_ASTROMETRIC === (SEFLG_NOABERR | SEFLG_NOGDEFL));
 var_dump(SE_DELTAT_AUTOMATIC, SE_TIDAL_DE441, SE_TIDAL_AUTOMATIC, SE_AUNIT_TO_KM);
@@ -27,6 +35,7 @@ var_dump(is_string(SE_EPHE_PATH));
 more than 300 names
 all defined
 no others
+types as registered
 int(0)
 int(256)
 bool(true)

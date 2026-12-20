@@ -1,0 +1,49 @@
+# Check of the published package on Windows, started by hand after a
+# release: "pie install astrodienst/swisseph3" in a clean PHP (set up by
+# shivammathur/setup-php) must find the DLL of the release on GitHub,
+# install and enable it, and the chart example must give the values of
+# the README.
+name: PIE on Windows
+on:
+  workflow_dispatch:
+jobs:
+  pie-install:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.3'
+            ts: nts
+          - php: '8.4'
+            ts: ts
+          - php: '8.5'
+            ts: nts
+    steps:
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+        env:
+          phpts: ${{ matrix.ts }}
+      - name: Download PIE
+        shell: pwsh
+        run: Invoke-WebRequest -Uri https://github.com/php/pie/releases/download/1.6.4/pie.phar -OutFile pie.phar
+      - name: pie install astrodienst/swisseph3
+        shell: pwsh
+        run: php pie.phar install --no-interaction astrodienst/swisseph3
+      - name: Check the extension
+        shell: pwsh
+        run: |
+          php -v
+          php --ri swisseph3
+          Set-Content -Path check.php -Value @'
+          <?php
+          $jd = swe_julday(2000, 1, 1, 12.0, SE_GREG_CAL);
+          $r = swe_calc_ut($jd, SE_SUN, SEFLG_SPEED);
+          $h = swe_houses($jd, 47.38, 8.55, 'P');
+          $got = sprintf('%.7f %.7f', $r[0], $h['ascmc'][SE_ASC]);
+          echo "Sun, Ascendant: $got\n";
+          exit($got === '280.3689185 36.8082245' ? 0 : 1);
+          '@
+          php check.php

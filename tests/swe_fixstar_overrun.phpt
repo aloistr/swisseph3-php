@@ -9,25 +9,36 @@ if (!extension_loaded('swisseph3')) {
 --FILE--
 <?php
 include 'utility/Format.php';
+// The library reads a star name of digits with atoi(); for 40 digits the
+// overflow differs between platforms (glibc -1: search by name, "could not
+// find star name"; Windows 2147483647: "sequential fixed star number
+// 2147483647 is not available"). The test is about the length of the name,
+// so it shows only that there is an error text.
+function result($r)
+{
+  if ($r['rc'] < 0 && $r['serr'] !== '')
+    $r['serr'] = 'error';
+  return Format::round($r);
+}
 swe_set_ephe_path(__DIR__);
 
 # Long strings will be truncated.
 $strOver40 = '12345678901234567890123456789012345678901';
 
 echo "swe_fixstar\n";
-var_dump(Format::round(swe_fixstar($strOver40, 2452275.5, SEFLG_SWIEPH)));
+var_dump(result(swe_fixstar($strOver40, 2452275.5, SEFLG_SWIEPH)));
 
 echo "swe_fixstar2\n";
-var_dump(Format::round(swe_fixstar2($strOver40, 2452275.5, SEFLG_SWIEPH)));
+var_dump(result(swe_fixstar2($strOver40, 2452275.5, SEFLG_SWIEPH)));
 
 echo "swe_fixstar_ut\n";
-var_dump(Format::round(swe_fixstar_ut($strOver40, 2452275.5, SEFLG_SWIEPH | SEFLG_EQUATORIAL)));
+var_dump(result(swe_fixstar_ut($strOver40, 2452275.5, SEFLG_SWIEPH | SEFLG_EQUATORIAL)));
 
 echo "swe_fixstar2_ut\n";
-var_dump(Format::round(swe_fixstar2_ut($strOver40, 2452275.5, SEFLG_SWIEPH | SEFLG_EQUATORIAL)));
+var_dump(result(swe_fixstar2_ut($strOver40, 2452275.5, SEFLG_SWIEPH | SEFLG_EQUATORIAL)));
 
 echo "swe_fixstar2_mag\n";
-var_dump(Format::round(swe_fixstar2_mag($strOver40)));
+var_dump(result(swe_fixstar2_mag($strOver40)));
 ?>
 --EXPECT--
 swe_fixstar
@@ -47,7 +58,7 @@ array(9) {
   ["star"]=>
   string(40) "1234567890123456789012345678901234567890"
   ["serr"]=>
-  string(55) "star 1234567890123456789012345678901234567890 not found"
+  string(5) "error"
   ["rc"]=>
   int(-1)
 }
@@ -68,7 +79,7 @@ array(9) {
   ["star"]=>
   string(40) "1234567890123456789012345678901234567890"
   ["serr"]=>
-  string(88) "error, swe_fixstar2(): could not find star name 1234567890123456789012345678901234567890"
+  string(5) "error"
   ["rc"]=>
   int(-1)
 }
@@ -89,7 +100,7 @@ array(9) {
   ["star"]=>
   string(40) "1234567890123456789012345678901234567890"
   ["serr"]=>
-  string(55) "star 1234567890123456789012345678901234567890 not found"
+  string(5) "error"
   ["rc"]=>
   int(-1)
 }
@@ -110,7 +121,7 @@ array(9) {
   ["star"]=>
   string(40) "1234567890123456789012345678901234567890"
   ["serr"]=>
-  string(88) "error, swe_fixstar2(): could not find star name 1234567890123456789012345678901234567890"
+  string(5) "error"
   ["rc"]=>
   int(-1)
 }
@@ -119,7 +130,7 @@ array(3) {
   ["star"]=>
   string(40) "1234567890123456789012345678901234567890"
   ["serr"]=>
-  string(88) "error, swe_fixstar2(): could not find star name 1234567890123456789012345678901234567890"
+  string(5) "error"
   ["rc"]=>
   int(-1)
 }
