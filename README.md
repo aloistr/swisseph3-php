@@ -12,6 +12,8 @@ The Swiss Ephemeris computes the positions of the planets and the houses
 for astrological charts. Its ephemeris is based on the JPL ephemeris
 DE441.
 
+Documentation of this extension:
+<https://www.astro.com/swisseph/bindings/php/>.
 Documentation of the C library (programmer's manual):
 <https://www.astro.com/swisseph/swephprg3.htm>.
 All Swiss Ephemeris bindings: <https://www.astro.com/swisseph/bindings/>
@@ -67,12 +69,19 @@ put into the ephemeris path:
 
 ## Installation
 
-The extension is built from source with the PHP development tools
-(`phpize`, `php-config`; on RHEL and Fedora the package `php-devel`) and
-a C compiler. The Swiss Ephemeris C sources are included (`csrc/`) and
-compiled into the extension; no other library is needed.
+PHP 8.1 to 8.5. The extension is built from source with the PHP
+development tools (`phpize`, `php-config`; on RHEL and Fedora the package
+`php-devel`) and a C compiler. The Swiss Ephemeris C sources are included
+(`csrc/`) and compiled into the extension; no other library is needed.
 
-The source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
+With [PIE](https://github.com/php/pie), the PHP extension installer,
+which builds and installs it:
+
+```
+pie install astrodienst/swisseph3
+```
+
+Or by hand. The source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
 release archive from
 <https://github.com/aloistr/swisseph3-php/releases>, or
 
@@ -101,7 +110,7 @@ extension=swisseph3.so
 `php -m` lists `swisseph3`; `phpinfo()` shows the extension version and
 the Swiss Ephemeris version.
 
-Tested with PHP 8.3 on Linux (x86-64).
+Tested with PHP 8.1, 8.2, 8.3, 8.4 and 8.5 on Linux (x86-64).
 
 ## Migration from php-sweph
 

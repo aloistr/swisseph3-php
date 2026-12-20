@@ -24,13 +24,14 @@
 
 #define SWISSEPH3_EXTENSION_VERSION "3.2.0"
 
-#if PHP_MAJOR_VERSION < 8
-#include "swisseph3_legacy_arginfo.h"
-#include "swisseph3_context_legacy_arginfo.h"
-#else
+/* PHP 8.1 or later: tested with 8.1 .. 8.5; PHP 8.0 lacks
+ * ZEND_ACC_NOT_SERIALIZABLE (@not-serializable of Swisseph3\Context) */
+#if PHP_VERSION_ID < 80100
+#error "swisseph3 needs PHP 8.1 or later"
+#endif
+
 #include "swisseph3_arginfo.h"
 #include "swisseph3_context_arginfo.h"
-#endif
 
 #include "swisseph3_constants.h"
 
@@ -442,7 +443,7 @@ static char *swisseph3_star(char *star, const char *name, size_t len)
 =head1 About pod documentation comments
 
 Pod means Plain Old Documentation and comes from the world of Perl, a programming language similar to PHP.
-To extract the documenation from this file, type
+To extract the documentation from this file, type
 
 perldoc sweph.c
 
@@ -459,7 +460,7 @@ calculate position of planet ipl with time in Ephemeris Time (TDT)
 =head3 Parameters
 
   double        tjd_et      Julian day in Ephemeris Time.
-  nt           ipl         Planet/body/object number or constant.
+  int          ipl         Planet/body/object number or constant.
   int           iflag       Flag bits for computation requirements.
 
 =head3 return array
@@ -931,7 +932,7 @@ computes a planet's heliocentric  crossing over some longitude
 
 =head3 Parameters
 
-  int			ipl			planet nuber
+  int			ipl			planet number
   double		x2cross	    zodiac position to be crossed
   double        jd_et      start date in Ephemeris Time.
   int           iflag       Flag bits for computation requirements, e.g.
@@ -987,7 +988,7 @@ computes a planet's heliocentric  crossing over some longitude
 
 =head3 Parameters
 
-  int			ipl			planet nuber
+  int			ipl			planet number
   double		x2cross	    zodiac position to be crossed
   double        jd_ut      start date in Universal Time.
   int           iflag       Flag bits for computation requirements, e.g.
@@ -2291,13 +2292,13 @@ PHP_FUNCTION(swe_utc_time_zone)
 
 =head1 function swe_houses(tjd_ut, geolat, geolon, hsys)
 
-calculated house cusps for given date/time, location and house system
+calculates house cusps for given date/time, location and house system
 
 =head3 Parameters
 
   double        tjd_ut      Julian day in Universal Time.
-  double		geolat		latitude -90.00 .. 90.00 (north postive, south negative)
-  double		geolon		longitude -180.00 .. 180.00 (east postive, sowest negative)
+  double		geolat		latitude -90.00 .. 90.00 (north positive, south negative)
+  double		geolon		longitude -180.00 .. 180.00 (east positive, west negative)
   string		hsys		first letter indicates house system, default 'P' for Placidus
 
 =head3 return array
@@ -2360,14 +2361,14 @@ SWISSEPH3_CTX_FUNCTION(houses)
 
 =head1 function swe_houses_ex(tjd_ut, iflag, geolat, geolon, hsys)
 
-calculated house cusps for given date/time, location and house system
+calculates house cusps for given date/time, location and house system
 
 =head3 Parameters
 
   double        tjd_ut      Julian day in Universal Time.
   int			iflag
-  double		geolat		latitude -90.00 .. 90.00 (north postive, south negative)
-  double		geolon		longitude -180.00 .. 180.00 (east postive, sowest negative)
+  double		geolat		latitude -90.00 .. 90.00 (north positive, south negative)
+  double		geolon		longitude -180.00 .. 180.00 (east positive, west negative)
   string		hsys		first letter indicates house system, default 'P' for Placidus
 
 =head3 return array
@@ -2430,14 +2431,14 @@ SWISSEPH3_CTX_FUNCTION(houses_ex)
 
 =head1 function swe_houses_ex2(tjd_ut, iflag, geolat, geolon, hsys)
 
-calculated house cusps for given date/time, location and house system
+calculates house cusps for given date/time, location and house system
 
 =head3 Parameters
 
   double        tjd_ut      Julian day in Universal Time.
   int			iflag
-  double		geolat		latitude -90.00 .. 90.00 (north postive, south negative)
-  double		geolon		longitude -180.00 .. 180.00 (east postive, sowest negative)
+  double		geolat		latitude -90.00 .. 90.00 (north positive, south negative)
+  double		geolon		longitude -180.00 .. 180.00 (east positive, west negative)
   string		hsys		first letter indicates house system, default 'P' for Placidus
 
 =head3 return array
@@ -2515,12 +2516,12 @@ SWISSEPH3_CTX_FUNCTION(houses_ex2)
 
 =head1 function swe_houses_armc(armc, geolat, eps, hsys)
 
-calculated house cusps for given armc, latitude, obliquity and house system
+calculates house cusps for given armc, latitude, obliquity and house system
 
 =head3 Parameters
 
   double        armc      	0.00 .. 360.00
-  double		geolat		latitude -90.00 .. 90.00 (north postive, south negative)
+  double		geolat		latitude -90.00 .. 90.00 (north positive, south negative)
   double		eps			obliquity of the ecliptic
   string		hsys		first letter indicates house system, default 'P' for Placidus
 
@@ -2583,12 +2584,12 @@ SWISSEPH3_CTX_FUNCTION(houses_armc)
 
 =head1 function swe_houses_armc_ex2(armc, geolat, eps, hsys)
 
-calculated house cusps for given armc, latitude, obliquity and house system
+calculates house cusps for given armc, latitude, obliquity and house system
 
 =head3 Parameters
 
   double        armc      	0.00 .. 360.00
-  double		geolat		latitude -90.00 .. 90.00 (north postive, south negative)
+  double		geolat		latitude -90.00 .. 90.00 (north positive, south negative)
   double		eps			obliquity of the ecliptic
   string		hsys		first letter indicates house system, default 'P' for Placidus
 
@@ -2671,7 +2672,7 @@ calculated house position of object for given armc, latitude, obliquity and hous
 =head3 Parameters
 
   double        armc      	0.00 .. 360.00
-  double		geolat		latitude -90.00 .. 90.00 (north postive, south negative)
+  double		geolat		latitude -90.00 .. 90.00 (north positive, south negative)
   double		eps			obliquity of the ecliptic
   string		hsys		first letter indicates house system, default 'P' for Placidus
   double		xpin0		longitude of object
@@ -3136,9 +3137,9 @@ When and how is the next solar eclipse at a given geographical position?
 		 tret[1]        time of first contact
 		 tret[2]        time of second contact
 		 tret[3]        time of third contact
-		 tret[4]        time of forth contact
-		 tret[5]        time of sun rise between first and forth contact
-		 tret[6]        time of sun set beween first and forth contact
+		 tret[4]        time of fourth contact
+		 tret[5]        time of sun rise between first and fourth contact
+		 tret[6]        time of sun set between first and fourth contact
 	  attr   => array of 11 double,
 		 attr[0]        fraction of solar diameter covered by moon;
 					    with total/annular eclipses, it results in magnitude acc. to IMCCE.
@@ -4133,7 +4134,7 @@ SWISSEPH3_CTX_FUNCTION(vis_limit_mag)
 
 =head1 function swe_azalt(tjd_ut, calc_flag, geolon, geolat, geoalt, atpress, attemp, xin0, xin1)
 
-Computes azimut and height, from either ecliptic or equatorial coordinates
+Computes azimuth and height, from either ecliptic or equatorial coordinates
 
 =head3 Parameters
 
@@ -4199,7 +4200,7 @@ computes either ecliptical or equatorial coordinates from azimuth and true altit
   double        lng         Longitude position of observer.
   double        lat         Latitude position of observer.
   double        alt         Altitude of observer.
-  double        xin0        azimut, in degrees
+  double        xin0        azimuth, in degrees
   double        xin1        true altitude, in degrees
 
 =head3 return array
@@ -4417,7 +4418,7 @@ Detailed documentation in Programmer's manual and in comments in C source file s
   int           iflag       Flag bits for computation requirements.
   int		    method
   	combination of SE_NODBIT_MEAN, SE_NODBIT_OSCU, SE_NODBIT_OSCU_BAR, SE_NODBIT_FOCAL
-	according to docu
+	according to the manual (swephprg3 7.1)
 
 =head3 return array
 
@@ -4496,7 +4497,7 @@ Detailed documentation in Programmer's manual and in comments in C source file s
   int           iflag       Flag bits for computation requirements.
   int		    method
   	combination of SE_NODBIT_MEAN, SE_NODBIT_OSCU, SE_NODBIT_OSCU_BAR, SE_NODBIT_FOCAL
-	according to docu
+	according to the manual (swephprg3 7.1)
 
 =head3 return array
 

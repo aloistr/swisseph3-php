@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 76ed07aaa4efb87fd66f38cacbe8f2dd278b112f */
+ * Stub hash: a13000d4f496ebb766837b32f2d9ea23f2f7b425 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Swisseph3_Context___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, ephe_path, IS_STRING, 1, "null")
@@ -602,13 +602,7 @@ static zend_class_entry *register_class_Swisseph3_Context(void)
 
 	INIT_NS_CLASS_ENTRY(ce, "Swisseph3", "Context", class_Swisseph3_Context_methods);
 	class_entry = zend_register_internal_class_ex(&ce, NULL);
-#if (PHP_VERSION_ID >= 80100)
 	class_entry->ce_flags |= ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE;
-#elif (PHP_VERSION_ID >= 80000)
-	class_entry->ce_flags |= ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES;
-#elif (PHP_VERSION_ID >= 70000)
-	class_entry->ce_flags |= ZEND_ACC_FINAL;
-#endif
 
 	return class_entry;
 }

@@ -3,7 +3,6 @@
  * Stub for arginfo in PHP 8.
  *
  * @generate-function-entries
- * @generate-legacy-arginfo
  */
 
 /**

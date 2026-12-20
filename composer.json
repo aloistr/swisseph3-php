@@ -1,0 +1,25 @@
+{
+    "name": "astrodienst/swisseph3",
+    "description": "PHP extension for the Swiss Ephemeris 3 C library of Astrodienst: planets, houses, dates and times for astrological charts",
+    "type": "php-ext",
+    "keywords": ["swiss ephemeris", "swisseph", "astrology", "astronomy", "ephemeris", "planets", "houses"],
+    "homepage": "https://www.astro.com/swisseph/bindings/php/",
+    "license": ["AGPL-3.0-only", "proprietary"],
+    "authors": [
+        {
+            "name": "Astrodienst AG",
+            "homepage": "https://www.astro.com/swisseph/"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/aloistr/swisseph3-php",
+        "docs": "https://www.astro.com/swisseph/bindings/php/",
+        "forum": "https://groups.io/g/swisseph"
+    },
+    "require": {
+        "php": ">=8.1,<8.6"
+    },
+    "php-ext": {
+        "extension-name": "swisseph3"
+    }
+}
