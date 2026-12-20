@@ -4,22 +4,29 @@
 // the Astrodienst bindings: built from the release at its tag, a bar with a
 // link to all bindings on every page, the chart first).
 //
-// usage: php tools/build-docs.php OUTDIR
-//   in a clean checkout at a release tag; writes OUTDIR/index.htm and
-//   OUTDIR/.htaccess. SWISSEPH3_DOCS_UNTAGGED=1 builds from another state
-//   (for checks only; the bar then says "untagged").
+// usage: php tools/build-docs.php OUTDIR [SRCDIR]
+//   writes the pages OUTDIR/*.htm (start page index.htm) and
+//   OUTDIR/.htaccess. The content comes from SRCDIR (default: the tree of
+//   this script), which must be a clean checkout at a release tag, e.g. the
+//   release clone; the layout from this script, which may be newer than the
+//   release (Alois 20 Dec 2026: the website must be convenient to navigate,
+//   the documentation need not be identical in the repository).
+//   SWISSEPH3_DOCS_UNTAGGED=1 builds from another state (for checks only;
+//   the bar then says "untagged").
 //
-// Sources, all in this tree:
+// Sources, all in SRCDIR:
 // - swisseph3.c: the version, and the pod comment of every function
 // - swisseph3.stub.php: the PHP signatures; swisseph3_context.stub.php: the
 //   methods of Swisseph3\Context
 // - tests/doc_chart.phpt, tests/doc_asteroids.phpt: the example programs and
 //   their output (make test checks both)
 // - csrc/swephexp.h: the constants; csrc/SE_SOURCE: the Swiss Ephemeris version
-$top = dirname(__DIR__);
 $outdir = $argv[1] ?? '';
 if ($outdir === '')
-  fail("usage: php tools/build-docs.php OUTDIR");
+  fail("usage: php tools/build-docs.php OUTDIR [SRCDIR]");
+$top = isset($argv[2]) ? rtrim($argv[2], '/') : dirname(__DIR__);
+if (!is_file("$top/swisseph3.c"))
+  fail("$top: not a swisseph3 source tree");
 // state of the tree: a release tag and no changes (or the explicit override)
 $tag = trim((string) shell_exec('cd ' . escapeshellarg($top) . ' && git describe --exact-match --tags HEAD 2>/dev/null'));
 $dirty = trim((string) shell_exec('cd ' . escapeshellarg($top) . ' && git status --porcelain 2>/dev/null'));
@@ -209,59 +216,93 @@ foreach ($all as $f)
   if (!isset($pods[$f]))
     fail("no pod comment for $f in swisseph3.c");
 $ctx = new DocContext($sigs, $pods, $methods, $manual);
-// the page
-$title = 'PHP swisseph3 - PHP binding for Swiss Ephemeris 3';
+// the pages: [file, title, sections]; a section is [id, heading, html,
+// subsections for the contents]; the start page first
 $bar = 'PHP binding for Swiss Ephemeris 3 &nbsp;-&nbsp; swisseph3 ' . h($version) . ' (' . h($tag) . ')';
-$sections = [];
-$sections[] = ['overview', 'Overview', overview($version, $se_version)];
 $s = '<p>A complete chart: planets and lunar node (geocentric, tropical), with sign, degree and minute and the retrograde motion, and the Placidus houses.</p>' . "\n"
   . '<h3 id="chart-program">Program</h3>' . "\n" . pre($chart['FILE']) . "\n"
   . '<h3 id="chart-output">Output</h3>' . "\n" . pre($chart['EXPECT']) . "\n"
   . '<p>Geographic longitudes and time zones east of Greenwich are positive, west negative; latitudes north positive, south negative.</p>' . "\n"
   . bodies_table() . "\n"
   . '<p>The functions of the example, and the other functions an ordinary chart may need, follow.</p>' . "\n";
-foreach ($chart_functions as $f)
+$sub = [['chart-program', 'Program'], ['chart-output', 'Output'], ['bodies', 'Bodies']];
+foreach ($chart_functions as $f) {
   $s .= $ctx->entry($f, 'h3');
-$sections[] = ['chart', 'Calculating a chart', $s];
-$s = '<p>Chiron, Pholus, Ceres, Pallas, Juno and Vesta are built into the library for 1200 CE to 2400 CE, like the planets; no files are needed.</p>' . "\n"
-  . '<h3 id="asteroids-program">Program</h3>' . "\n" . pre($asteroids['FILE']) . "\n"
-  . '<h3 id="asteroids-output">Output</h3>' . "\n" . pre($asteroids['EXPECT']) . "\n"
-  . '<p>All other asteroids, comets and the fictitious bodies: <a href="#numbered-asteroids">Numbered asteroids, planetary moons and fictitious bodies</a>.</p>' . "\n";
-$sections[] = ['asteroids', 'The built-in asteroids', $s];
-$sections[] = ['contexts', 'Contexts', $ctx->contexts()];
-$sections[] = ['more', 'More', more()];
-$s = '<p>Grouped by subject. Each function is described in the programmer\'s manual <a href="https://www.astro.com/swisseph/swephprg3.htm">swephprg3</a>, in the section given with it.</p>' . "\n";
-$sub = [];
-foreach ($other_groups as $g) {
-  $s .= '<h3 id="' . $g[1] . '">' . h($g[0]) . "</h3>\n" . $g[2] . "\n";
-  foreach ($g[3] as $f)
-    $s .= $ctx->entry($f, 'h4');
-  $sub[] = [$g[1], $g[0]];
+  $sub[] = [$f, $f . '()'];
 }
-$sections[] = ['other', 'Other functions', numbered_asteroids() . $s, array_merge([['numbered-asteroids', 'Numbered asteroids, planetary moons and fictitious bodies']], $sub)];
-$s = '<p>Of interest mainly in astronomy: these functions are rarely needed in astrology programs.</p>' . "\n";
-$sub = [];
-foreach ($astro_groups as $g) {
-  $s .= '<h3 id="' . $g[1] . '">' . h($g[0]) . "</h3>\n" . $g[2] . "\n";
-  foreach ($g[3] as $f)
-    $s .= $ctx->entry($f, 'h4');
-  $sub[] = [$g[1], $g[0]];
+$start = [
+  ['overview', 'Overview', overview($version, $se_version), [['installation', 'Installation'], ['links', 'Links']]],
+  ['chart', 'Calculating a chart', $s, $sub],
+  ['asteroids', 'The built-in asteroids', '<p>Chiron, Pholus, Ceres, Pallas, Juno and Vesta are built into the library for 1200 CE to 2400 CE, like the planets; no files are needed.</p>' . "\n"
+    . '<h3 id="asteroids-program">Program</h3>' . "\n" . pre($asteroids['FILE']) . "\n"
+    . '<h3 id="asteroids-output">Output</h3>' . "\n" . pre($asteroids['EXPECT']) . "\n"
+    . '<p>All other asteroids, comets and the fictitious bodies: <a href="#numbered-asteroids">Numbered asteroids, planetary moons and fictitious bodies</a>.</p>' . "\n"],
+  ['more', 'More', more(), [['cusps', 'House cusp numbering'], ['dates', 'Dates and times'], ['ephemeris-files', 'Ephemeris files'], ['processes', 'Settings and PHP processes']]],
+  ['license', 'License and credits', license()],
+];
+$groups_html = function (array $groups) use ($ctx): array {
+  $s = '';
+  $sub = [];
+  foreach ($groups as $g) {
+    $s .= '<h3 id="' . $g[1] . '">' . h($g[0]) . "</h3>\n" . $g[2] . "\n";
+    foreach ($g[3] as $f)
+      $s .= $ctx->entry($f, 'h4');
+    $sub[] = [$g[1], $g[0]];
+  }
+  return [$s, $sub];
+};
+[$other_html, $other_sub] = $groups_html($other_groups);
+[$astro_html, $astro_sub] = $groups_html($astro_groups);
+$pages = [
+  ['index.htm', 'PHP binding for Swiss Ephemeris 3', $start],
+  ['contexts.htm', 'Contexts', [['contexts', 'Contexts: Swisseph3\Context', $ctx->contexts(), [['context-construct', 'Swisseph3\Context::__construct()'], ['context-methods', 'The methods']]]]],
+  ['functions.htm', 'Other functions', [['other', 'Other functions',
+    numbered_asteroids() . '<p>Grouped by subject. Each function is described in the programmer\'s manual <a href="https://www.astro.com/swisseph/swephprg3.htm">swephprg3</a>, in the section given with it.</p>' . "\n" . $other_html,
+    array_merge([['numbered-asteroids', 'Numbered asteroids, planetary moons and fictitious bodies']], $other_sub)]]],
+  ['astro.htm', 'Astronomical functions', [['astronomical', 'Astronomical functions - rarely needed in astrology programs',
+    '<p>Of interest mainly in astronomy: these functions are rarely needed in astrology programs.</p>' . "\n" . $astro_html, $astro_sub]]],
+  ['constants.htm', 'Constants', [['constants', 'Constants', constants_table($constants)]]],
+];
+$html = [];
+foreach ($pages as $n => $p)
+  $html[$p[0]] = page($pages, $n, $bar);
+// links "#id" to an id on another page: "page.htm#id"
+$where = [];
+foreach ($html as $file => $t) {
+  preg_match_all('/ id="([^"]+)"/', $t, $m);
+  foreach (array_diff($m[1], ["contents", "index"]) as $id) {
+    if (isset($where[$id]))
+      fail("id $id on $where[$id] and $file");
+    $where[$id] = $file;
+  }
 }
-$sections[] = ['astronomical', 'Astronomical functions - rarely needed in astrology programs', $s, $sub];
-$sections[] = ['constants', 'Constants', constants_table($constants)];
-$sections[] = ['license', 'License and credits', license()];
-$html = page($title, $bar, $sections);
-// output: only into a directory that is empty or was made by this script
+foreach ($html as $file => $t)
+  $html[$file] = preg_replace_callback('/ href="#([^"]+)"/', function ($m) use ($where, $file) {
+    if ($m[1] == "contents")
+      return $m[0];
+    if (!isset($where[$m[1]]))
+      fail("link #$m[1] on $file: no such id");
+    return $where[$m[1]] == $file ? $m[0] : ' href="' . $where[$m[1]] . '#' . $m[1] . '"';
+  }, $t);
+// output: only into a directory that is empty or was made by this script;
+// pages of an earlier build that are no longer made are removed
 $marker = '.build-docs-swisseph3';
 if (is_dir($outdir) && !file_exists("$outdir/$marker") && count(array_diff(scandir($outdir), ['.', '..'])) > 0)
   fail("$outdir is not empty and was not made by tools/build-docs.php");
 if (!is_dir($outdir) && !mkdir($outdir, 0775, true))
   fail("cannot create $outdir");
+foreach (glob("$outdir/*.htm") as $old)
+  if (!isset($html[basename($old)]))
+    unlink($old);
 file_put_contents("$outdir/$marker", '');
 file_put_contents("$outdir/.htaccess", "DirectoryIndex index.htm index.html\n");
-file_put_contents("$outdir/index.htm", $html);
-printf("%s/index.htm: %d bytes, %d functions, %d methods, %d constants (swisseph3 %s, %s)\n",
-  $outdir, strlen($html), count($all), count($methods), count($constants), $version, $tag);
+$bytes = 0;
+foreach ($html as $file => $t) {
+  file_put_contents("$outdir/$file", $t);
+  $bytes += strlen($t);
+}
+printf("%s: %d pages (%s), %d bytes, %d functions, %d methods, %d constants (swisseph3 %s, %s)\n",
+  $outdir, count($html), implode(' ', array_keys($html)), $bytes, count($all), count($methods), count($constants), $version, $tag);
 
 function fail(string $msg): void
 {
@@ -525,22 +566,45 @@ function license(): string
     . '<p>swisseph3 is built on <a href="https://github.com/kevindecapite/php-sweph">php-sweph</a>, release 4.0.12. We thank Joel Chen, who wrote php-sweph, and Kevin DeCapite, who maintains it.</p>' . "\n";
 }
 
-function page(string $title, string $bar, array $sections): string
+// contents list of sections: [id, heading, subsections [[id, heading]]];
+// $file: the page they are on ('' for the current page)
+function contents_list(array $sections, string $file = ''): string
 {
-  $index = '';
-  $body = '';
+  $s = '';
   foreach ($sections as $sec) {
-    [$id, $head, $html] = $sec;
-    $index .= '<li><a href="#' . $id . '">' . h($head) . '</a>';
+    $s .= '<li><a href="' . $file . '#' . $sec[0] . '">' . h($sec[1]) . '</a>';
     if (!empty($sec[3])) {
-      $index .= "<ul>\n";
+      $s .= "<ul>\n";
       foreach ($sec[3] as [$sid, $shead])
-        $index .= '<li><a href="#' . $sid . '">' . h($shead) . "</a></li>\n";
-      $index .= '</ul>';
+        $s .= '<li><a href="' . $file . '#' . $sid . '">' . h($shead) . "</a></li>\n";
+      $s .= '</ul>';
     }
-    $index .= "</li>\n";
-    $body .= '<h2 id="' . $id . '">' . h($head) . "</h2>\n" . $html;
+    $s .= "</li>\n";
   }
+  return $s;
+}
+
+// one page of the documentation: the bar, the navigation between the pages,
+// the contents (on the start page: of all pages), the sections; every
+// heading h2 .. h4 has an "up" button to the contents
+function page(array $pages, int $n, string $bar): string
+{
+  [$file, $ptitle, $sections] = $pages[$n];
+  $title = 'PHP swisseph3 - ' . $ptitle;
+  $nav = [];
+  foreach ($pages as $i => $p) {
+    $label = $i == 0 ? 'Start page' : $p[1];
+    $nav[] = $i == $n ? '<b>' . h($label) . '</b>' : '<a href="' . $p[0] . '">' . h($label) . '</a>';
+  }
+  $index = contents_list($sections);
+  if ($n == 0)
+    foreach (array_slice($pages, 1) as $p)
+      $index .= '<li><a href="' . $p[0] . '">' . h($p[1]) . ' (page)</a>' . "<ul>\n" . contents_list($p[2], $p[0]) . "</ul></li>\n";
+  $body = '';
+  foreach ($sections as $sec)
+    $body .= '<h2 id="' . $sec[0] . '">' . h($sec[1]) . "</h2>\n" . $sec[2];
+  $body = preg_replace('{<(h[2-4]) id="([^"]+)">}', '<$1 id="$2"><a class="up" href="#contents" title="up to the contents of this page">up</a>', $body);
+  $nav = implode(' &nbsp;|&nbsp; ', $nav);
   return <<<EOT
 <!DOCTYPE html>
 <html lang="en">
@@ -553,19 +617,22 @@ function page(string $title, string $bar, array $sections): string
 .se3-bar a{color:#fff;text-decoration:underline;font-weight:400;}
 body{margin:0;font:16px/1.45 sans-serif;color:#222;background:#fff;}
 .se3-page{max-width:60em;margin:0 auto;padding:0 16px 40px;}
+p.nav{font-size:15px;margin:10px 0 0;padding:6px 0;border-bottom:1px solid #ccc;}
 pre{background:#f4f4f4;border:1px solid #ddd;padding:8px 10px;overflow-x:auto;font-size:14px;line-height:1.35;}
 pre.sig{background:#eef3f8;border-color:#c5d3e2;font-weight:600;}
 code{font-size:95%;}
-h1{font-size:1.6em;margin:0.8em 0 0.4em;}
+h1{font-size:1.6em;margin:0.6em 0 0.4em;}
 h2{font-size:1.4em;border-bottom:2px solid #2b4a6f;padding-bottom:3px;margin-top:1.8em;}
 h3{font-size:1.15em;margin-top:1.6em;}
 h4{font-size:1.05em;margin-top:1.6em;}
+a.up{float:right;margin-left:0.5em;padding:0 7px;border:1px solid #2b4a6f;border-radius:3px;font:400 13px/1.6 sans-serif;color:#2b4a6f;text-decoration:none;}
+a.up:hover{background:#2b4a6f;color:#fff;}
 p.ref{font-size:15px;color:#444;margin:4px 0;}
 p.label{font-weight:600;margin:10px 0 2px;}
 table{border-collapse:collapse;margin:8px 0;}
 th,td{border:1px solid #ccc;padding:3px 6px;text-align:left;vertical-align:top;font-size:15px;}
 .wrap{overflow-x:auto;}
-ul#index{font-size:15px;margin:12px 0;padding-left:1.2em;}
+ul#index{font-size:15px;margin:6px 0 12px;padding-left:1.2em;}
 ul#index ul{columns:2 18em;}
 ul#methods{columns:3 12em;font-size:15px;}
 ul#index li,ul#methods li{break-inside:avoid;}
@@ -575,9 +642,11 @@ ul#index li,ul#methods li{break-inside:avoid;}
 <body>
 <div class="se3-bar"><span>{$bar}</span><a href="/swisseph/bindings/">All Swiss Ephemeris bindings</a></div>
 <div class="se3-page">
+<p class="nav">{$nav}</p>
 <h1>{$title}</h1>
+<div id="contents"><p class="label">Contents</p>
 <ul id="index">
-{$index}</ul>
+{$index}</ul></div>
 {$body}</div>
 </body>
 </html>

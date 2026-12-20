@@ -81,6 +81,13 @@ which builds and installs it:
 pie install astrodienst/swisseph3
 ```
 
+Tested with PIE 1.6.4 on PHP 8.3 (Linux x86-64, the official PHP Docker
+image): PIE found version 3.2.0 on Packagist, built and installed the
+extension, and reported "Extension astrodienst/swisseph3:v3.2.0 is
+enabled and loaded"; `php -m` lists `swisseph3`. PIE noted that the build
+tool `libtoolize` (package `libtool`) was missing; the build succeeded
+without it.
+
 Or by hand. The source is on GitHub: <https://github.com/aloistr/swisseph3-php>, a
 release archive from
 <https://github.com/aloistr/swisseph3-php/releases>, or
