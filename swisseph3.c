@@ -20,7 +20,17 @@
 #include "ext/standard/info.h"
 #include "php_swisseph3.h"
 
+#include <stddef.h>
 #include "swephexp.h"
+
+/* Compatibility with PHP 8.6 and later. */
+#ifndef WRONG_PARAM_COUNT
+#define WRONG_PARAM_COUNT \
+    do { \
+        zend_wrong_param_count(); \
+        RETURN_THROWS(); \
+    } while (0)
+#endif
 
 #define SWISSEPH3_EXTENSION_VERSION "3.2.1"
 
@@ -76,7 +86,7 @@ static zend_object_handlers swisseph3_context_handlers;
 
 static inline swisseph3_context *swisseph3_context_from_obj(zend_object *obj)
 {
-  return (swisseph3_context *)((char *)obj - XtOffsetOf(swisseph3_context, std));
+  return (swisseph3_context *)((char *)obj - offsetof(swisseph3_context, std));
 }
 
 /* the context of the object $this; NULL, with an Error thrown, if it has
@@ -349,7 +359,7 @@ PHP_MINIT_FUNCTION(swisseph3)
 	swisseph3_context_ce = register_class_Swisseph3_Context();
 	swisseph3_context_ce->create_object = swisseph3_context_create;
 	memcpy(&swisseph3_context_handlers, &std_object_handlers, sizeof(zend_object_handlers));
-	swisseph3_context_handlers.offset = XtOffsetOf(swisseph3_context, std);
+	swisseph3_context_handlers.offset = offsetof(swisseph3_context, std);
 	swisseph3_context_handlers.free_obj = swisseph3_context_free;
 	swisseph3_context_handlers.clone_obj = NULL;
 
