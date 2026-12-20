@@ -89,10 +89,12 @@ image): PIE found version 3.2.0 on Packagist, built and installed the
 extension, and reported "Extension astrodienst/swisseph3:v3.2.0 is
 enabled and loaded"; `php -m` lists `swisseph3`. PIE noted that the build
 tool `libtoolize` (package `libtool`) was missing; the build succeeded
-without it. On Windows (GitHub Actions, windows-2022, PIE 1.6.4,
-`.github/workflows/pie-windows.yml`): PHP 8.3 NTS, 8.4 ZTS and 8.5 NTS
-(x64) each reported "Extension astrodienst/swisseph3:v3.2.1 is enabled
-and loaded", and the example above gave the Sun and Ascendant shown.
+without it. The same on PHP 8.6.1 ZTS with version 3.2.2. On Windows
+(GitHub Actions, windows-2022, PIE 1.6.4,
+`.github/workflows/pie-windows.yml`): PHP 8.3 NTS, 8.4 ZTS, 8.5 NTS,
+8.6 NTS and 8.6 ZTS (x64) each reported "Extension
+astrodienst/swisseph3:v3.2.2 is enabled and loaded", and the example
+above gave the Sun and Ascendant shown.
 
 On Windows by hand: each release on
 <https://github.com/aloistr/swisseph3-php/releases> has one ZIP file per
