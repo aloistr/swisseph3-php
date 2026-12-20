@@ -69,7 +69,7 @@ put into the ephemeris path:
 
 ## Installation
 
-PHP 8.1 to 8.5, tested on Linux and Windows (not tested on macOS). The
+PHP 8.1 to 8.6, tested on Linux and Windows (not tested on macOS). The
 Swiss Ephemeris C sources are included (`csrc/`) and compiled into the
 extension; no other library is needed. On Linux the extension is built
 from source with the PHP development tools (`phpize`, `php-config`; on
@@ -96,10 +96,10 @@ and loaded", and the example above gave the Sun and Ascendant shown.
 
 On Windows by hand: each release on
 <https://github.com/aloistr/swisseph3-php/releases> has one ZIP file per
-PHP version (8.1 to 8.5), thread safety (nts, ts) and architecture (x86,
-x86_64), e.g. `php_swisseph3-v3.2.1-8.3-nts-vs16-x86_64.zip`. `php -v`
+PHP version (8.1 to 8.6), thread safety (nts, ts) and architecture (x86,
+x86_64), e.g. `php_swisseph3-v3.2.2-8.3-nts-vs16-x86_64.zip`. `php -v`
 shows which one fits ("NTS" or "ZTS", and x64 or x86). The ZIP holds the
-DLL under the same name (e.g. `php_swisseph3-v3.2.1-8.3-nts-vs16-x86_64.dll`),
+DLL under the same name (e.g. `php_swisseph3-v3.2.2-8.3-nts-vs16-x86_64.dll`),
 its debug symbols (`.pdb`) and `LICENSE`. Copy the DLL into the `ext`
 folder of PHP as `php_swisseph3.dll` and add `extension=swisseph3` to
 php.ini.
@@ -133,7 +133,7 @@ extension=swisseph3.so
 `php -m` lists `swisseph3`; `phpinfo()` shows the extension version and
 the Swiss Ephemeris version.
 
-Tested with PHP 8.1, 8.2, 8.3, 8.4 and 8.5 on Linux (x86-64), and on
+Tested with PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6 on Linux (x86-64), and on
 Windows with each of these PHP versions, x64 and x86, normal (NTS) and
 thread-safe (ZTS) PHP: the Windows DLLs are built and tested by
 `.github/workflows/windows.yml` (PHP's php-windows-builder) for every
@@ -211,6 +211,11 @@ Change of swisseph3 against php-sweph:
   read as PHP integers (`zend_long`, 64 bits). php-sweph read them into C
   `long`, which has 32 bits on Windows: with these declarations the first
   Windows test build of swisseph3 failed 36 of 108 tests.
+
+- **PHP 8.6** (since 3.2.2): PHP 8.6 removed the macros
+  `WRONG_PARAM_COUNT` (php-sweph used it in all 100 functions) and
+  `XtOffsetOf`. swisseph3 uses their replacements and builds with PHP
+  8.6.
 
 ## Settings and PHP processes
 
@@ -301,10 +306,10 @@ generated from the header (`tools/gen_constants.php`, `swisseph3_constants.h`).
 ## Versions
 
 The extension version is the version of the Swiss Ephemeris it contains:
-swisseph3 3.2.1 contains Swiss Ephemeris 3.02.00. The exact state of the
+swisseph3 3.2.2 contains Swiss Ephemeris 3.02.00. The exact state of the
 included C sources is recorded in `csrc/SE_SOURCE`. A fix of the
-extension alone takes the next patch number: 3.2.1 adds the Windows
-DLLs to 3.2.0.
+extension alone takes the next patch number: 3.2.1 added the Windows
+DLLs to 3.2.0, 3.2.2 adds PHP 8.6.
 
 ## License
 

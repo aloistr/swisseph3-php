@@ -17,7 +17,7 @@
         "forum": "https://groups.io/g/swisseph"
     },
     "require": {
-        "php": ">=8.1,<8.6"
+        "php": ">=8.1,<8.7"
     },
     "php-ext": {
         "extension-name": "swisseph3"

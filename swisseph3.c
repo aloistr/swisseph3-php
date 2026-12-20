@@ -22,7 +22,7 @@
 
 #include "swephexp.h"
 
-#define SWISSEPH3_EXTENSION_VERSION "3.2.1"
+#define SWISSEPH3_EXTENSION_VERSION "3.2.2"
 
 /* PHP 8.1 or later: tested with 8.1 .. 8.5; PHP 8.0 lacks
  * ZEND_ACC_NOT_SERIALIZABLE (@not-serializable of Swisseph3\Context) */
@@ -76,7 +76,7 @@ static zend_object_handlers swisseph3_context_handlers;
 
 static inline swisseph3_context *swisseph3_context_from_obj(zend_object *obj)
 {
-  return (swisseph3_context *)((char *)obj - XtOffsetOf(swisseph3_context, std));
+  return (swisseph3_context *)((char *)obj - offsetof(swisseph3_context, std));
 }
 
 /* the context of the object $this; NULL, with an Error thrown, if it has
@@ -349,7 +349,7 @@ PHP_MINIT_FUNCTION(swisseph3)
 	swisseph3_context_ce = register_class_Swisseph3_Context();
 	swisseph3_context_ce->create_object = swisseph3_context_create;
 	memcpy(&swisseph3_context_handlers, &std_object_handlers, sizeof(zend_object_handlers));
-	swisseph3_context_handlers.offset = XtOffsetOf(swisseph3_context, std);
+	swisseph3_context_handlers.offset = offsetof(swisseph3_context, std);
 	swisseph3_context_handlers.free_obj = swisseph3_context_free;
 	swisseph3_context_handlers.clone_obj = NULL;
 
@@ -484,7 +484,7 @@ SWISSEPH3_CTX_FUNCTION(calc)
 	int i;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dll",
 			&tjd_et, &ipl, &iflag) == FAILURE) {
@@ -534,7 +534,7 @@ SWISSEPH3_CTX_FUNCTION(calc_ut)
 	int i;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dll",
 			&tjd_ut, &ipl, &iflag) == FAILURE) {
@@ -585,7 +585,7 @@ SWISSEPH3_CTX_FUNCTION(calc_pctr)
 	int i;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlll",
 			&tjd_et, &ipl, &iplctr, &iflag) == FAILURE) {
@@ -639,7 +639,7 @@ SWISSEPH3_CTX_FUNCTION(solcross)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddl",
 			&x2cross, &jd_et, &iflag) == FAILURE) {
@@ -693,7 +693,7 @@ SWISSEPH3_CTX_FUNCTION(solcross_ut)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddl",
 			&x2cross, &jd_ut, &iflag) == FAILURE) {
@@ -747,7 +747,7 @@ SWISSEPH3_CTX_FUNCTION(mooncross)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddl",
 			&x2cross, &jd_et, &iflag) == FAILURE) {
@@ -801,7 +801,7 @@ SWISSEPH3_CTX_FUNCTION(mooncross_ut)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddl",
 			&x2cross, &jd_ut, &iflag) == FAILURE) {
@@ -852,7 +852,7 @@ SWISSEPH3_CTX_FUNCTION(mooncross_node)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&jd_et, &iflag) == FAILURE) {
@@ -905,7 +905,7 @@ SWISSEPH3_CTX_FUNCTION(mooncross_node_ut)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&jd_ut, &iflag) == FAILURE) {
@@ -966,7 +966,7 @@ SWISSEPH3_CTX_FUNCTION(helio_cross)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "lddll",
 			&ipl, &x2cross, &jd_et, &iflag, &dir) == FAILURE) {
@@ -1022,7 +1022,7 @@ SWISSEPH3_CTX_FUNCTION(helio_cross_ut)
 	*serr = '\0';
 	jx = 0;
 	
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "lddll",
 			&ipl, &x2cross, &jd_ut, &iflag, &dir) == FAILURE) {
@@ -1073,7 +1073,7 @@ SWISSEPH3_CTX_FUNCTION(fixstar)
 	char star[SWISSEPH3_STARBUF], serr[AS_MAXCH];
 	int i;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s!dl",
 			&star_ptr, &star_len, &tjd_et, &iflag) == FAILURE) {
@@ -1131,7 +1131,7 @@ SWISSEPH3_CTX_FUNCTION(fixstar2)
 	char star[SWISSEPH3_STARBUF], serr[AS_MAXCH];
 	int i;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s!dl",
 			&star_ptr, &star_len, &tjd_et, &iflag) == FAILURE) {
@@ -1187,7 +1187,7 @@ SWISSEPH3_CTX_FUNCTION(fixstar_ut)
 	int i;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s!dl",
 			&star_ptr, &star_len, &tjd_ut, &iflag) == FAILURE) {
@@ -1244,7 +1244,7 @@ SWISSEPH3_CTX_FUNCTION(fixstar2_ut)
 	int i;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s!dl",
 			&star_ptr, &star_len, &tjd_ut, &iflag) == FAILURE) {
@@ -1296,7 +1296,7 @@ SWISSEPH3_CTX_FUNCTION(fixstar_mag)
 	char star[SWISSEPH3_STARBUF], serr[AS_MAXCH];
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s!",
 			&star_ptr, &star_len) == FAILURE) {
@@ -1346,7 +1346,7 @@ SWISSEPH3_CTX_FUNCTION(fixstar2_mag)
 	char star[SWISSEPH3_STARBUF], serr[AS_MAXCH];
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s!",
 			&star_ptr, &star_len) == FAILURE) {
@@ -1382,7 +1382,7 @@ void swe_close()
  }}} */
 SWISSEPH3_CTX_FUNCTION(close)
 {
-	if(ZEND_NUM_ARGS() != 0) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 0) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	SWE0(close);
 	RETURN_NULL();
@@ -1413,7 +1413,7 @@ SWISSEPH3_CTX_FUNCTION(set_ephe_path)
 	char *arg = NULL;	/* no argument or null: the default path */
 	size_t arg_len;
 
-	if(ZEND_NUM_ARGS() > 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() > 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "|s!", &arg, &arg_len) == FAILURE) {
 		return;
@@ -1447,7 +1447,7 @@ SWISSEPH3_CTX_FUNCTION(set_jpl_file)
 	char *arg = NULL;
 	size_t arg_len;
 
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s", &arg, &arg_len) == FAILURE) {
 		return;
@@ -1483,7 +1483,7 @@ SWISSEPH3_CTX_FUNCTION(get_planet_name)
 	zend_long ipl;
 	char name[AS_MAXCH];
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "l", &ipl) == FAILURE) {
 		return;
@@ -1519,7 +1519,7 @@ SWISSEPH3_CTX_FUNCTION(set_topo)
 {
 	double geo_lon, geo_lat, geo_alt;
 
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddd",
 		&geo_lon, &geo_lat, &geo_alt) == FAILURE) {
@@ -1555,7 +1555,7 @@ SWISSEPH3_CTX_FUNCTION(set_sid_mode)
 	zend_long sid_mode;
 	double t0, ayan_t0;
 		
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ldd",
 		&sid_mode, &t0, &ayan_t0) == FAILURE) {
@@ -1588,7 +1588,7 @@ SWISSEPH3_CTX_FUNCTION(get_ayanamsa)
 {
 	double tjd_et;
 		
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 		&tjd_et) == FAILURE) {
@@ -1631,7 +1631,7 @@ SWISSEPH3_CTX_FUNCTION(get_ayanamsa_ex)
 	char serr[AS_MAXCH];
 	*serr = '\0';
 
-	if (ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if (ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 		&tjd_et, &iflag) == FAILURE) {
@@ -1673,7 +1673,7 @@ SWISSEPH3_CTX_FUNCTION(get_ayanamsa_ut)
 {
 	double tjd_ut;
 		
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 		&tjd_ut) == FAILURE) {
@@ -1716,7 +1716,7 @@ SWISSEPH3_CTX_FUNCTION(get_ayanamsa_ex_ut)
 	char serr[AS_MAXCH];
 	*serr = '\0';
 
-	if (ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if (ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 		&tjd_ut, &iflag) == FAILURE) {
@@ -1757,7 +1757,7 @@ PHP_FUNCTION(swe_get_ayanamsa_name)
 {
 	zend_long isidmode;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "l", &isidmode) == FAILURE) {
 		return;
@@ -1790,7 +1790,7 @@ PHP_FUNCTION(swe_version)
 {
 	char name[AS_MAXCH];
 	
-	if(ZEND_NUM_ARGS() != 0) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 0) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	RETURN_STRING(swe_version(name));
 }
@@ -1818,7 +1818,7 @@ PHP_FUNCTION(swe_get_library_path)
 {
     char path[AS_MAXCH];
 
-    if (ZEND_NUM_ARGS() != 0) WRONG_PARAM_COUNT;
+    if (ZEND_NUM_ARGS() != 0) { zend_wrong_param_count(); RETURN_THROWS(); }
 
     RETURN_STRING(swe_get_library_path(path));
 }
@@ -1866,7 +1866,7 @@ SWISSEPH3_CTX_FUNCTION(get_current_file_data)
 	double tfstart, tfend;
 	char *a = NULL;
 
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "l",
 			&ifno) == FAILURE) {
@@ -1925,7 +1925,7 @@ PHP_FUNCTION(swe_date_conversion)
 	double hour, tjd;
 	char *gregflag = NULL;
 
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "lllds",
 			&year, &month, &day, &hour, &gregflag, &arg_len) == FAILURE) {
@@ -1975,7 +1975,7 @@ PHP_FUNCTION(swe_julday)
 	zend_long year, month, day, gregflag = 1;
 	double hour;
 
-	if (ZEND_NUM_ARGS() < 4 || ZEND_NUM_ARGS() > 5) WRONG_PARAM_COUNT;
+	if (ZEND_NUM_ARGS() < 4 || ZEND_NUM_ARGS() > 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "llld|l",
 			&year, &month, &day, &hour, &gregflag) == FAILURE) {
@@ -2020,7 +2020,7 @@ PHP_FUNCTION(swe_revjul)
 	zend_long gregflag = 1;
 	double hour, jd, dmin, dsec;
 	
-	if (ZEND_NUM_ARGS() < 1 || ZEND_NUM_ARGS() > 2) WRONG_PARAM_COUNT;
+	if (ZEND_NUM_ARGS() < 1 || ZEND_NUM_ARGS() > 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d|l",
 			&jd, &gregflag) == FAILURE) {
@@ -2084,7 +2084,7 @@ SWISSEPH3_CTX_FUNCTION(jdet_to_utc)
 	int32 ihour, imin;
 	double dsec;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&tjd_et, &gregflag) == FAILURE) {
@@ -2137,7 +2137,7 @@ SWISSEPH3_CTX_FUNCTION(jdut1_to_utc)
 	int32 ihour, imin;
 	double dsec;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&tjd_ut, &gregflag) == FAILURE) {
@@ -2202,7 +2202,7 @@ SWISSEPH3_CTX_FUNCTION(utc_to_jd)
 	int32 rc;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 7) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 7) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "llllldl",
 			&iyear, &imonth, &iday, &ihour, &imin, &dsec, &gregflag) == FAILURE) {
@@ -2262,7 +2262,7 @@ PHP_FUNCTION(swe_utc_time_zone)
 	int32 iyear_out, imonth_out, iday_out, ihour_out, imin_out;
 	double dsec_out;
 	
-	if(ZEND_NUM_ARGS() != 7) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 7) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "llllldd",
 			&iyear, &imonth, &iday, &ihour, &imin, &dsec, &d_timezone) == FAILURE) {
@@ -2324,7 +2324,7 @@ SWISSEPH3_CTX_FUNCTION(houses)
 	int i, houses;
 	zval cusps_arr, ascmc_arr;
 	
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddds",
 			&tjd_ut, &geolat, &geolon, &hsys, &hsys_len) == FAILURE) {
@@ -2394,7 +2394,7 @@ SWISSEPH3_CTX_FUNCTION(houses_ex)
 	zend_long iflag;
 	zval cusps_arr, ascmc_arr;
 	
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dldds",
 			&tjd_ut, &iflag, &geolat, &geolon, &hsys, &hsys_len) == FAILURE) {
@@ -2469,7 +2469,7 @@ SWISSEPH3_CTX_FUNCTION(houses_ex2)
 	char serr[AS_MAXCH];
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dldds",
 			&tjd_ut, &iflag, &geolat, &geolon, &hsys, &hsys_len) == FAILURE) {
@@ -2547,7 +2547,7 @@ SWISSEPH3_CTX_FUNCTION(houses_armc)
 	int i, houses;
 	zval cusps_arr, ascmc_arr;
 	
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddds",
 			&armc, &geolat, &eps, &hsys, &hsys_len) == FAILURE) {
@@ -2620,7 +2620,7 @@ SWISSEPH3_CTX_FUNCTION(houses_armc_ex2)
 	char serr[AS_MAXCH];
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddds",
 			&armc, &geolat, &eps, &hsys, &hsys_len) == FAILURE) {
@@ -2700,7 +2700,7 @@ SWISSEPH3_CTX_FUNCTION(house_pos)
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 6) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 6) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dddsdd",
 			&armc, &geolat, &eps, &hsys, &hsys_len, &xpin[0], &xpin[1]) == FAILURE) {
@@ -2752,7 +2752,7 @@ PHP_FUNCTION(swe_house_name)
 	char *hsys = NULL;
 	char *name;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "s", &hsys, &hsys_len) == FAILURE) {
 		return;
@@ -2817,7 +2817,7 @@ SWISSEPH3_CTX_FUNCTION(gauquelin_sector)
 	*serr = '\0';
 	*star = '\0';
 	
-	if(ZEND_NUM_ARGS() != 10) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 10) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dls!llddddd",
 			&t_ut, &ipl, &starname, &s_len, &iflag, &imeth, &geopos[0],
@@ -2921,7 +2921,7 @@ SWISSEPH3_CTX_FUNCTION(sol_eclipse_where)
 	zval geopos_arr, attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&tjd_ut, &ifl, &arg_len) == FAILURE) {
@@ -2998,7 +2998,7 @@ SWISSEPH3_CTX_FUNCTION(lun_occult_where)
 	*serr = '\0';
 	*star = '\0';
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dls!l",
 			&tjd_ut, &ipl, &starname, &s_len, &ifl) == FAILURE) {
@@ -3081,7 +3081,7 @@ SWISSEPH3_CTX_FUNCTION(sol_eclipse_how)
 	zval attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlddd",
 			&tjd_ut, &ifl, &geopos[0], &geopos[1], &geopos[2], &arg_len) == FAILURE) {
@@ -3172,7 +3172,7 @@ SWISSEPH3_CTX_FUNCTION(sol_eclipse_when_loc)
 	zval tret_arr, attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 6) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 6) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dldddl",
 			&tjd_start, &ifl, &geopos[0], &geopos[1], &geopos[2], &backward, &arg_len) == FAILURE) {
@@ -3273,7 +3273,7 @@ SWISSEPH3_CTX_FUNCTION(lun_occult_when_loc)
 	*serr = '\0';
 	*star = '\0';
 
-	if(ZEND_NUM_ARGS() != 8) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 8) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dls!ldddl",
 			&tjd_start, &ipl, &starname, &s_len, &ifl, &geopos[0], &geopos[1],
@@ -3351,7 +3351,7 @@ SWISSEPH3_CTX_FUNCTION(sol_eclipse_when_glob)
 	zval tret_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlll",
 			&tjd_start, &ifl, &ifltype, &backward, &arg_len) == FAILURE) {
@@ -3432,7 +3432,7 @@ SWISSEPH3_CTX_FUNCTION(lun_occult_when_glob)
 	*serr = '\0';
 	*star = '\0';
 
-	if(ZEND_NUM_ARGS() != 6) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 6) { zend_wrong_param_count(); RETURN_THROWS(); }
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dls!lll",
 			&tjd_start, &ipl, &starname, &s_len, &ifl, &ifltype, 
 			&backward, &arg_len) == FAILURE) {
@@ -3512,7 +3512,7 @@ SWISSEPH3_CTX_FUNCTION(lun_eclipse_how)
 	zval attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 5) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 5) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlddd",
 			&tjd_ut, &ifl, &geopos[0], &geopos[1], &geopos[2], &arg_len) == FAILURE) {
@@ -3581,7 +3581,7 @@ SWISSEPH3_CTX_FUNCTION(lun_eclipse_when)
 	zval tret_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlll",
 			&tjd_start, &ifl, &ifltype, &backward, &arg_len) == FAILURE) {
@@ -3662,7 +3662,7 @@ SWISSEPH3_CTX_FUNCTION(lun_eclipse_when_loc)
 	zval tret_arr, attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 6) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 6) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dldddl",
 			&tjd_start, &ifl, &geopos[0], &geopos[1], &geopos[2], &backward, &arg_len) == FAILURE) {
@@ -3732,7 +3732,7 @@ SWISSEPH3_CTX_FUNCTION(pheno)
 	zval attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dll",
 			&tjd_et, &ipl, &iflag, &arg_len) == FAILURE) {
@@ -3796,7 +3796,7 @@ SWISSEPH3_CTX_FUNCTION(pheno_ut)
 	zval attr_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dll",
 			&tjd_ut, &ipl, &iflag, &arg_len) == FAILURE) {
@@ -3850,7 +3850,7 @@ PHP_FUNCTION(swe_refrac)
 	zend_long calc_flag;
 	double inalt, atpress, attemp;
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dddl",
 			&inalt, &atpress, &attemp, &calc_flag, &arg_len) == FAILURE) {
@@ -3917,7 +3917,7 @@ PHP_FUNCTION(swe_refrac_extended)
 	double alt;	/* the return value is the converted altitude, a double */
 	double dret[20] = {0};	/* 4 used; the manual says "declare 20 !" */
 
-	if(ZEND_NUM_ARGS() != 6) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 6) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dddddl",
 			&inalt, &geoalt, &atpress, &attemp, &lapse_rate, &calc_flag, &arg_len) == FAILURE) {
@@ -4006,7 +4006,7 @@ SWISSEPH3_CTX_FUNCTION(heliacal_ut)
 	size_t olen;
 	zend_long event_type, helflag;
 	*serr = '\0';
-	if(ZEND_NUM_ARGS() != 17) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 17) { zend_wrong_param_count(); RETURN_THROWS(); }
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddddddddddsll",
 			&tjdstart, &dgeo[0], &dgeo[1], &dgeo[2], &datm[0], &datm[1], &datm[2], &datm[3],  &dobs[0], &dobs[1], &dobs[2], &dobs[3], &dobs[4], &dobs[5],  &objectname, &olen, &event_type, &helflag,  &arg_len) == FAILURE) {
 		return;
@@ -4057,7 +4057,7 @@ SWISSEPH3_CTX_FUNCTION(heliacal_pheno_ut)
 	size_t olen;
 	zend_long event_type, helflag;
 	*serr = '\0';
-	if(ZEND_NUM_ARGS() != 17) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 17) { zend_wrong_param_count(); RETURN_THROWS(); }
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddddddddddsll",
 			&tjdstart, &dgeo[0], &dgeo[1], &dgeo[2], &datm[0], &datm[1], &datm[2], &datm[3],  &dobs[0], &dobs[1], &dobs[2], &dobs[3], &dobs[4], &dobs[5],  &objectname, &olen, &event_type, &helflag,  &arg_len) == FAILURE) {
 		return;
@@ -4113,7 +4113,7 @@ SWISSEPH3_CTX_FUNCTION(vis_limit_mag)
 	size_t olen;
 	zend_long helflag;
 	*serr = '\0';
-	if(ZEND_NUM_ARGS() != 16) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 16) { zend_wrong_param_count(); RETURN_THROWS(); }
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddddddddddsl",
 			&tjdstart, &dgeo[0], &dgeo[1], &dgeo[2], &datm[0], &datm[1], &datm[2], &datm[3],  &dobs[0], &dobs[1], &dobs[2], &dobs[3], &dobs[4], &dobs[5],  &objectname, &olen, &helflag,  &arg_len) == FAILURE) {
 		return;
@@ -4169,7 +4169,7 @@ SWISSEPH3_CTX_FUNCTION(azalt)
 	double tjd_ut, geopos[3], atpress, attemp, xin[2], xaz[3] = {0};
 	int i;
 
-	if(ZEND_NUM_ARGS() != 9) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 9) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlddddddd",
 			&tjd_ut, &calc_flag, 
@@ -4223,7 +4223,7 @@ SWISSEPH3_CTX_FUNCTION(azalt_rev)
 	double tjd_ut, geopos[3], xin[2], xout[3] = {0};
 	int i;
 
-	if(ZEND_NUM_ARGS() != 7) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 7) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlddddd",
 			&tjd_ut, &calc_flag, 
@@ -4288,7 +4288,7 @@ SWISSEPH3_CTX_FUNCTION(rise_trans)
 	*serr = '\0';
 	*star = '\0';
 
-	if(ZEND_NUM_ARGS() != 10) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 10) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dls!llddddd",
 			&tjd_ut, &ipl, &starname, &s_len, &epheflag, &rsmi,
@@ -4370,7 +4370,7 @@ SWISSEPH3_CTX_FUNCTION(rise_trans_true_hor)
 	*serr = '\0';
 	*star = '\0';
 
-	if(ZEND_NUM_ARGS() != 11) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 11) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dls!lldddddd",
 			&tjd_ut, &ipl, &starname, &s_len, &epheflag, &rsmi,
@@ -4446,7 +4446,7 @@ SWISSEPH3_CTX_FUNCTION(nod_aps)
 	zval xnasc_arr, xndsc_arr, xperi_arr, xaphe_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlll",
 			&tjd_et, &ipl, &iflag, &method,
@@ -4525,7 +4525,7 @@ SWISSEPH3_CTX_FUNCTION(nod_aps_ut)
 	zval xnasc_arr, xndsc_arr, xperi_arr, xaphe_arr;
 	*serr = '\0';
 
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dlll",
 			&tjd_ut, &ipl, &iflag, &method,
@@ -4595,7 +4595,7 @@ SWISSEPH3_CTX_FUNCTION(get_orbital_elements)
 	int i;
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dll",
 			&tjd_et, &ipl, &iflag) == FAILURE) {
@@ -4649,7 +4649,7 @@ SWISSEPH3_CTX_FUNCTION(orbit_max_min_true_distance)
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 		
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dll",
 			&tjd_et, &ipl, &iflag) == FAILURE) {
@@ -4697,7 +4697,7 @@ SWISSEPH3_CTX_FUNCTION(deltat)
 {
 	double tjd_ut;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&tjd_ut) == FAILURE) {
@@ -4743,7 +4743,7 @@ SWISSEPH3_CTX_FUNCTION(deltat_ex)
 	char serr[AS_MAXCH];
 	*serr = '\0';
 
-	if (ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if (ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&tjd_ut, &ephe_flag) == FAILURE) {
@@ -4790,7 +4790,7 @@ SWISSEPH3_CTX_FUNCTION(time_equ)
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&tjd) == FAILURE) {
@@ -4838,7 +4838,7 @@ SWISSEPH3_CTX_FUNCTION(lmt_to_lat)
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&tjd_lmt, &geolon) == FAILURE) {
@@ -4885,7 +4885,7 @@ SWISSEPH3_CTX_FUNCTION(lat_to_lmt)
 	char serr[AS_MAXCH]; 
 	*serr = '\0';
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&tjd_lat, &geolon) == FAILURE) {
@@ -4926,7 +4926,7 @@ SWISSEPH3_CTX_FUNCTION(sidtime0)
 {
 	double tjd_ut, eps, nut;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddd",
 			&tjd_ut, &eps, &nut) == FAILURE) {
@@ -4960,7 +4960,7 @@ SWISSEPH3_CTX_FUNCTION(sidtime)
 {
 	double tjd_ut;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&tjd_ut) == FAILURE) {
@@ -5005,7 +5005,7 @@ PHP_FUNCTION(swe_cotrans)
 	int i;
 	double xpo[3], xpn[3] = {0}, eps;
 	
-	if(ZEND_NUM_ARGS() != 4) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 4) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dddd",
 			&xpo[0], &xpo[1], &xpo[2], &eps) == FAILURE) {
@@ -5061,7 +5061,7 @@ PHP_FUNCTION(swe_cotrans_sp)
 	int i;
 	double xpo[6], xpn[6] = {0}, eps;
 	
-	if(ZEND_NUM_ARGS() != 7) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 7) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ddddddd",
 			&xpo[0], &xpo[1], &xpo[2], &xpo[3], &xpo[4], &xpo[5], &eps) == FAILURE) {
@@ -5097,7 +5097,7 @@ Get tidal acceleration used in swe_deltat().
  }}} */
 SWISSEPH3_CTX_FUNCTION(get_tid_acc)
 {
-	if(ZEND_NUM_ARGS() != 0) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 0) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	RETURN_DOUBLE(SWE0(get_tid_acc));
 }
@@ -5125,7 +5125,7 @@ SWISSEPH3_CTX_FUNCTION(set_tid_acc)
 {
 	double t_acc;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&t_acc) == FAILURE) {
@@ -5159,7 +5159,7 @@ SWISSEPH3_CTX_FUNCTION(set_delta_t_userdef)
 {
 	double dt;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&dt) == FAILURE) {
@@ -5283,7 +5283,7 @@ PHP_FUNCTION(swe_degnorm)
 {
 	double x;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d", &x) == FAILURE) {
 		return;
@@ -5317,7 +5317,7 @@ PHP_FUNCTION(swe_radnorm)
 {
 	double x;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&x) == FAILURE) {
@@ -5356,7 +5356,7 @@ PHP_FUNCTION(swe_rad_midp)
 {
 	double x1, x0;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&x1, &x0) == FAILURE) {
@@ -5395,7 +5395,7 @@ PHP_FUNCTION(swe_deg_midp)
 {
 	double x1, x0;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&x1, &x0) == FAILURE) {
@@ -5448,7 +5448,7 @@ SWISSEPH3_CTX_FUNCTION(split_deg)
 	double ddeg, dsecfr;
 	int ideg, imin, isec, isgn;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dl",
 			&ddeg, &roundflag) == FAILURE) {
@@ -5488,7 +5488,7 @@ PHP_FUNCTION(swe_csnorm)
 {
 	zend_long p;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "l",
 			&p) == FAILURE) {
@@ -5523,7 +5523,7 @@ PHP_FUNCTION(swe_difcsn)
 {
 	zend_long p1, p2;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ll",
 			&p1, &p2) == FAILURE) {
@@ -5558,7 +5558,7 @@ PHP_FUNCTION(swe_difdegn)
 {
 	double p1, p2;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&p1, &p2) == FAILURE) {
@@ -5593,7 +5593,7 @@ PHP_FUNCTION(swe_difcs2n)
 {
 	zend_long p1, p2;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "ll",
 			&p1, &p2) == FAILURE) {
@@ -5628,7 +5628,7 @@ PHP_FUNCTION(swe_difdeg2n)
 {
 	double p1, p2;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&p1, &p2) == FAILURE) {
@@ -5663,7 +5663,7 @@ PHP_FUNCTION(swe_difrad2n)
 {
 	double p1, p2;
 	
-	if(ZEND_NUM_ARGS() != 2) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 2) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "dd",
 			&p1, &p2) == FAILURE) {
@@ -5697,7 +5697,7 @@ PHP_FUNCTION(swe_csroundsec)
 {
 	zend_long x;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "l",
 			&x) == FAILURE) {
@@ -5731,7 +5731,7 @@ PHP_FUNCTION(swe_d2l)
 {
 	double x;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&x) == FAILURE) {
@@ -5765,7 +5765,7 @@ PHP_FUNCTION(swe_day_of_week)
 {
 	double jd;
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "d",
 			&jd) == FAILURE) {
@@ -5802,7 +5802,7 @@ PHP_FUNCTION(swe_cs2timestr)
 	zend_long t, sep, suppressZero;
 	char a[AS_MAXCH];
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "lll",
 			&t, &sep, &suppressZero) == FAILURE) {
@@ -5844,7 +5844,7 @@ PHP_FUNCTION(swe_cs2lonlatstr)
 	size_t pchar_len, mchar_len;
 	char s[AS_MAXCH], *pchar = NULL, *mchar = NULL;
 	
-	if(ZEND_NUM_ARGS() != 3) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 3) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "lss",
 			&t, &pchar, &pchar_len, &mchar, &mchar_len) == FAILURE) {
@@ -5882,7 +5882,7 @@ PHP_FUNCTION(swe_cs2degstr)
 	zend_long t;
 	char a[AS_MAXCH];
 	
-	if(ZEND_NUM_ARGS() != 1) WRONG_PARAM_COUNT;
+	if(ZEND_NUM_ARGS() != 1) { zend_wrong_param_count(); RETURN_THROWS(); }
 
 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "l",
 			&t) == FAILURE) {
