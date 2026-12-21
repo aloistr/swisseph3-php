@@ -69,7 +69,7 @@ put into the ephemeris path:
 
 ## Installation
 
-PHP 8.1 to 8.6, tested on Linux and Windows (not tested on macOS). The
+PHP 8.1 to 8.6, tested on Linux, Windows and macOS (Apple Silicon). The
 Swiss Ephemeris C sources are included (`csrc/`) and compiled into the
 extension; no other library is needed. On Linux the extension is built
 from source with the PHP development tools (`phpize`, `php-config`; on
@@ -139,7 +139,14 @@ Tested with PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6 on Linux (x86-64), and on
 Windows with each of these PHP versions, x64 and x86, normal (NTS) and
 thread-safe (ZTS) PHP: the Windows DLLs are built and tested by
 `.github/workflows/windows.yml` (PHP's php-windows-builder) for every
-release.
+release. On macOS with Apple Silicon (ARM64) and PHP 8.6.1 a user built
+commit 5a8052c (3.2.2) and reported that all tests passed, as did his own
+regression tests against Swiss Ephemeris 3.02.00, with identical results.
+
+The tests expect the library without ephemeris files (built-in data);
+they set `SE_EPHE_PATH` to empty for the tests that depend on it, since
+a set `SE_EPHE_PATH` environment variable takes precedence over the path
+given to `swe_set_ephe_path()`.
 
 ## Migration from php-sweph
 

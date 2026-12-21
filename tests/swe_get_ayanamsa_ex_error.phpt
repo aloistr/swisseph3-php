@@ -6,6 +6,8 @@ if (!extension_loaded('swisseph3')) {
     echo 'skip';
 }
 ?>
+--ENV--
+SE_EPHE_PATH=
 --FILE--
 <?php
 // True Citra needs the position of Spica; jd 2000000 (763 CE) is outside the

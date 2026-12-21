@@ -6,6 +6,8 @@ if (!extension_loaded('swisseph3')) {
     echo 'skip';
 }
 ?>
+--ENV--
+SE_EPHE_PATH=
 --FILE--
 <?php
 include 'utility/Format.php';
